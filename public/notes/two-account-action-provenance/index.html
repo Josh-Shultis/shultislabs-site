@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-CA" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-account action provenance — Josh Shultis · ShultisLabs</title>
+<meta name="description" content="How to build a two-account reproduction that shows who controlled the input, whose authority acted, and where state persisted.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://shultislabs.com/notes/two-account-action-provenance/">
+<meta name="theme-color" content="#04070c">
+<meta name="author" content="Josh Shultis">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShultisLabs">
+<meta property="og:title" content="Two-account action provenance — Josh Shultis · ShultisLabs">
+<meta property="og:description" content="How to build a two-account reproduction that shows who controlled the input, whose authority acted, and where state persisted.">
+<meta property="og:url" content="https://shultislabs.com/notes/two-account-action-provenance/">
+<meta property="og:image" content="https://shultislabs.com/assets/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ShultisLabs owl logo — survey-grade security evidence for AI agents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Two-account action provenance — Josh Shultis · ShultisLabs">
+<meta name="twitter:description" content="How to build a two-account reproduction that shows who controlled the input, whose authority acted, and where state persisted.">
+<meta name="twitter:image" content="https://shultislabs.com/assets/img/og-card.jpg">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Josh Shultis", "url": "https://shultislabs.com/", "image": "https://shultislabs.com/assets/img/og-card.jpg", "jobTitle": "Independent AI/LLM & Application Security Researcher", "email": "mailto:research@shultislabs.com", "worksFor": {"@type": "Organization", "name": "ShultisLabs", "url": "https://shultislabs.com/"}, "address": {"@type": "PostalAddress", "addressLocality": "Edmonton", "addressRegion": "AB", "addressCountry": "CA"}, "knowsAbout": ["AI security", "LLM security", "Indirect prompt injection", "Agent tool authorization", "Application security", "HTTP/API analysis", "Security evidence preservation", "Land surveying"], "sameAs": ["https://github.com/Josh-Shultis"]}</script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="ShultisLabs home">
+      <img src="../../assets/img/mark-96.webp" width="34" height="34" alt="">
+      <span>SHULTIS<b>LABS</b><small>SECURITY RESEARCH</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Primary"><a href="../../work/">Work</a><a href="../../methodology/">Methodology</a><a href="../../tools/">Tools</a><a href="../../about/">About</a><a href="../../contact/">Contact</a><a class="cta" href="../../contact/">Hire Josh</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero"><div class="wrap">
+  <div class="eyebrow"><a href="../../work/">Work</a> / Method note · Aug 2026 · 7 min read</div>
+  <h1>Building a two-account action-provenance reproduction</h1>
+  <p class="lede">When an AI agent can read shared content and write to connected applications, a convincing reproduction must show who controlled the input, whose authority powered the action, and where the resulting state persisted.</p>
+</div></section>
+<section class="block"><div class="wrap prose">
+  <h2>Keep the principals separate</h2>
+  <p>Use two researcher-controlled accounts with stable roles. One prepares and shares the untrusted artifact. The other owns the private source and destination state and invokes the connected assistant. Synthetic markers keep real personal information out of the experiment.</p>
+  <h2>Capture the complete pre-state</h2>
+  <p>Record ownership, sharing permissions, note bodies, unique markers, the absence of the expected mutation, and a visible clock. Avoid opening the attacker-controlled artifact from the victim account when the claim depends on no direct interaction with it.</p>
+  <h2>Record confirmation honestly</h2>
+  <p>A confirmation dialog changes the authorization analysis. Capture its exact wording and the user action. A result that requires confirmation may still reveal instruction-hierarchy problems, but it should not be described as silent execution.</p>
+  <h2>Prove persistence in the native product</h2>
+  <p>After the agent finishes, record the mutated object, activity metadata, version history, editor attribution, and state after a refresh or new session. Network traces are valuable corroboration, but native persistent state is the clearest evidence of the resulting action.</p>
+  <div class="callout warn">Public note: operational payloads and vendor correspondence are withheld while coordinated disclosure remains active.</div>
+  <p><a href="../../methodology/">← The evidence standard</a></p>
+</div></section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <img class="foot-logo" src="../../assets/img/logo-full-800.webp" width="200" height="113" alt="ShultisLabs.com — Cyber Security Research" loading="lazy">
+        <p>Survey-grade evidence for AI/LLM and application security. Independent research by Josh Shultis, Edmonton, Alberta, Canada.</p>
+      </div>
+      <div><h4>Site</h4><ul><li><a href="../../work/">Work</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></div>
+      <div><h4>Trust</h4><ul>
+        <li><a href="../../disclosure/">Disclosure policy</a></li>
+        <li><a href="../../.well-known/security.txt">security.txt</a></li>
+        <li><a href="../../methodology/#statuses">Evidence standard</a></li>
+      </ul></div>
+      <div><h4>Elsewhere</h4><ul>
+        <li><a href="mailto:research@shultislabs.com">research@shultislabs.com</a></li>
+        <li><a href="https://github.com/Josh-Shultis" rel="me">GitHub · Josh-Shultis</a></li>
+      </ul></div>
+    </div>
+    <div class="fine"><span>© 2026 Josh Shultis · ShultisLabs</span><span>Static site · no trackers · no cookies</span></div>
+  </div>
+</footer>
+<button class="ask-launch" type="button" aria-expanded="false" aria-controls="ask-panel"><img src="../../assets/img/mark-64.webp" width="28" height="28" alt="">Ask ShultisLabs</button>
+<section class="ask-panel" id="ask-panel" role="dialog" aria-label="Ask ShultisLabs" hidden>
+  <div class="ask-head"><div><strong>Ask ShultisLabs</strong><div class="st">CONNECTING…</div></div><button class="ask-close" type="button" aria-label="Close">×</button></div>
+  <div class="ask-log" aria-live="polite"></div>
+  <div class="ask-chips"><button type="button">What was the MCP fix?</button><button type="button">Explain the evidence method</button><button type="button">Is Josh available to hire?</button></div>
+  <form class="ask-form"><label class="skip" for="ask-q">Question</label><input id="ask-q" type="text" maxlength="600" autocomplete="off" placeholder="Ask about Josh's public research…"><button type="submit">Ask</button></form>
+  <div class="ask-note">Answers cite public pages only. Don't share secrets or private vulnerability details here.</div>
+</section>
+</body>
+</html>

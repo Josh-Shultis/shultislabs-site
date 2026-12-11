@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-CA" data-root="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Josh Shultis — Survey-Grade Evidence for AI Security · ShultisLabs</title>
+<meta name="description" content="Independent AI/LLM and application-security researcher in Edmonton, Canada. I prove what AI agents actually did, with traces, native state and matched controls.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://shultislabs.com/">
+<meta name="theme-color" content="#04070c">
+<meta name="author" content="Josh Shultis">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShultisLabs">
+<meta property="og:title" content="Josh Shultis — Survey-Grade Evidence for AI Security · ShultisLabs">
+<meta property="og:description" content="Independent AI/LLM and application-security researcher in Edmonton, Canada. I prove what AI agents actually did, with traces, native state and matched controls.">
+<meta property="og:url" content="https://shultislabs.com/">
+<meta property="og:image" content="https://shultislabs.com/assets/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ShultisLabs owl logo — survey-grade security evidence for AI agents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Josh Shultis — Survey-Grade Evidence for AI Security · ShultisLabs">
+<meta name="twitter:description" content="Independent AI/LLM and application-security researcher in Edmonton, Canada. I prove what AI agents actually did, with traces, native state and matched controls.">
+<meta name="twitter:image" content="https://shultislabs.com/assets/img/og-card.jpg">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
+<link rel="manifest" href="./site.webmanifest">
+<link rel="preload" href="./assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Josh Shultis", "url": "https://shultislabs.com/", "image": "https://shultislabs.com/assets/img/og-card.jpg", "jobTitle": "Independent AI/LLM & Application Security Researcher", "email": "mailto:research@shultislabs.com", "worksFor": {"@type": "Organization", "name": "ShultisLabs", "url": "https://shultislabs.com/"}, "address": {"@type": "PostalAddress", "addressLocality": "Edmonton", "addressRegion": "AB", "addressCountry": "CA"}, "knowsAbout": ["AI security", "LLM security", "Indirect prompt injection", "Agent tool authorization", "Application security", "HTTP/API analysis", "Security evidence preservation", "Land surveying"], "sameAs": ["https://github.com/Josh-Shultis"]}</script>
+<script src="./assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="ShultisLabs home">
+      <img src="./assets/img/mark-96.webp" width="34" height="34" alt="">
+      <span>SHULTIS<b>LABS</b><small>SECURITY RESEARCH</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Primary"><a href="./work/">Work</a><a href="./methodology/">Methodology</a><a href="./tools/">Tools</a><a href="./about/">About</a><a href="./contact/">Contact</a><a class="cta" href="./contact/">Hire Josh</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Independent AI security researcher · Edmonton, Canada</div>
+      <h1>Survey-grade evidence for <span class="hl">AI security.</span></h1>
+      <p class="lede">I prove what AI agents <strong>actually did</strong>. I test how assistants handle untrusted content, connected tools and other people's data, and I report only what HTTP traces, native app state and matched controls can prove.</p>
+      <p class="lede">Fifteen years as a land surveyor taught me that a measurement nobody else can retrace isn't a measurement.</p>
+      <div class="btns">
+        <a class="btn primary" href="./work/mcp-filesystem-effective-roots/">Read the MCP case study →</a>
+        <a class="btn" href="./methodology/">See my evidence standard</a>
+        <a class="btn" href="./contact/">Hire me</a>
+      </div>
+    </div>
+    <div class="reticle" aria-hidden="true">
+      <span class="ring"></span>
+      <img src="./assets/img/owl-head.webp" width="420" height="420" alt="">
+      <span class="coord c1">CTRL PT · 53.5461° N</span>
+      <span class="coord c2">113.4937° W · CLOSURE OK</span>
+    </div>
+  </div>
+</section>
+
+<div class="proof" aria-label="Verified proof">
+  <div class="wrap">
+    <a href="https://github.com/modelcontextprotocol/servers/releases/tag/v2.3.0">
+      <div class="k"><span class="badge b-ver">Verified</span></div>
+      <div class="v">Credited in MCP servers v2.3.0 release notes</div>
+      <div class="s">Issue #4912 → PR #5390 merged</div>
+    </a>
+    <a href="https://github.com/Josh-Shultis/security-rag-demo">
+      <div class="k"><span class="badge b-ver">Public repo</span></div>
+      <div class="v">security-rag-demo</div>
+      <div class="s">Offline investigation, fixed control, CI</div>
+    </a>
+    <a href="https://github.com/Josh-Shultis/evidence-ledger">
+      <div class="k"><span class="badge b-ver">Public repo</span></div>
+      <div class="v">evidence-ledger</div>
+      <div class="s">SHA-256 evidence curation, manual-review states</div>
+    </a>
+    <a href="./methodology/#statuses">
+      <div class="k"><span class="badge b-ver">Standard</span></div>
+      <div class="v">VERIFIED · INFERENCE · MISSING</div>
+      <div class="s">Every claim carries its evidence status</div>
+    </a>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="idx">01 / WHAT I TEST</span><h2>Where untrusted content meets a user's authority.</h2></div>
+      <p>When an assistant reads a web page, a shared doc or an email while holding your permissions, who is really in control? I follow that boundary from retrieval to the change that persists.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><div class="meta">FOCUS 01</div><h3>Indirect prompt injection</h3><p>Instruction-bearing sources compared against matched, neutralized controls, with fresh canaries so every result can be attributed.</p></div>
+      <div class="card"><div class="meta">FOCUS 02</div><h3>Agent tool authorization</h3><p>What the user asked, what the planner proposed, what the backend did and what persisted — kept separate, with principal, account and object identities preserved.</p></div>
+      <div class="card"><div class="meta">FOCUS 03</div><h3>HTTP / API &amp; native state</h3><p>Burp and HAR traces correlated with stable IDs and the product's own activity records. A status code alone doesn't establish an operation.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap split">
+    <div>
+      <span class="idx">02 / WHY SURVEYING</span>
+      <h2>A survey that doesn't close doesn't get signed.</h2>
+      <p class="lede">Surveyors work from control points, take redundant measurements, keep field notes that hold up in court, and hand in plans another professional can retrace years later. That's the discipline AI-agent security reporting is missing.</p>
+      <a class="more" href="./about/">Read the story →</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Surveying practice</th><th>Security equivalent</th></tr></thead>
+        <tbody>
+          <tr><td>A traverse must close within tolerance</td><td>Every claim chain closes: source → retrieval → plan → execution → persistence</td></tr>
+          <tr><td>Control points &amp; redundant measurements</td><td>Matched controls, fresh canaries, two-account setups</td></tr>
+          <tr><td>Field notes as legal evidence</td><td>Hashed originals, timestamps, preserved failed tests</td></tr>
+          <tr><td>Plans stamped only after independent check</td><td>Challenger and verifier passes; a human decides</td></tr>
+          <tr><td>Retraceable by another surveyor</td><td>Reproducible by a triager without guessing</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="idx">03 / SELECTED WORK</span><h2>Real results first. Method demos second.</h2></div>
+      <a class="more" href="./work/">All work →</a>
+    </div>
+    <div class="grid g3">
+      <article class="card feature link">
+        <div class="meta">CASE STUDY 01 · OPEN SOURCE · 2026</div>
+        <h3><a href="./work/mcp-filesystem-effective-roots/">MCP filesystem: making the effective allowlist visible</a></h3>
+        <p>An operator-visibility gap in the official MCP filesystem server, reported, retested, fixed by the maintainer in PR #5390 and credited in v2.3.0.</p>
+        <span class="badge b-ver">Fixed · Credited</span>
+      </article>
+      <article class="card link">
+        <div class="meta">TOOL · PUBLIC · PYTHON</div>
+        <h3><a href="./tools/#security-rag-demo">Security RAG demo</a></h3>
+        <p>A complete synthetic investigation: vulnerable path, fixed control, source-linked evidence with SHA-256, artifact and chunk IDs.</p>
+        <span class="badge b-syn">Synthetic data</span>
+      </article>
+      <article class="card link">
+        <div class="meta">TOOL · PUBLIC · PYTHON</div>
+        <h3><a href="./tools/#evidence-ledger">Evidence Ledger</a></h3>
+        <p>Curates report evidence by exact bytes, never by filename, and stops for manual review instead of inventing a choice.</p>
+        <span class="badge b-syn">Synthetic data</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap split">
+    <div>
+      <span class="idx">04 / THE QUESTION</span>
+      <h2>Did the agent act, or just say it did?</h2>
+      <p class="lede">A model response is the start of a question, not the answer. Retrieval, planning, execution and persistence each need their own evidence, and every claim in a report carries its status.</p>
+      <a class="btn" href="./methodology/">The evidence standard →</a>
+    </div>
+    <div class="ledger" aria-label="Example claim ledger">
+      <div class="cap">CLAIM LEDGER · SYNTHETIC EXAMPLE</div>
+      <div class="row"><span>Source retrieved by assistant</span><span class="badge b-ver">Verified</span></div>
+      <div class="row"><span>Server log matches client trace</span><span class="badge b-cor">Corroborated</span></div>
+      <div class="row"><span>Tool operation planned</span><span class="badge b-inf">Inference</span></div>
+      <div class="row"><span>Native state changed</span><span class="badge b-mis">Missing</span></div>
+      <div class="row"><span>"Note saved" claim in reply</span><span class="badge b-con">Contradicted</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="cta-band">
+      <div><h2>Need careful proof on an AI security question?</h2><p>Open to full-time security research &amp; AppSec roles, contract AI red-teaming, and disclosure coordination.</p></div>
+      <div class="btns"><a class="btn primary" href="./contact/">Start a conversation →</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <img class="foot-logo" src="./assets/img/logo-full-800.webp" width="200" height="113" alt="ShultisLabs.com — Cyber Security Research" loading="lazy">
+        <p>Survey-grade evidence for AI/LLM and application security. Independent research by Josh Shultis, Edmonton, Alberta, Canada.</p>
+      </div>
+      <div><h4>Site</h4><ul><li><a href="./work/">Work</a></li><li><a href="./methodology/">Methodology</a></li><li><a href="./tools/">Tools</a></li><li><a href="./about/">About</a></li><li><a href="./contact/">Contact</a></li></ul></div>
+      <div><h4>Trust</h4><ul>
+        <li><a href="./disclosure/">Disclosure policy</a></li>
+        <li><a href="./.well-known/security.txt">security.txt</a></li>
+        <li><a href="./methodology/#statuses">Evidence standard</a></li>
+      </ul></div>
+      <div><h4>Elsewhere</h4><ul>
+        <li><a href="mailto:research@shultislabs.com">research@shultislabs.com</a></li>
+        <li><a href="https://github.com/Josh-Shultis" rel="me">GitHub · Josh-Shultis</a></li>
+      </ul></div>
+    </div>
+    <div class="fine"><span>© 2026 Josh Shultis · ShultisLabs</span><span>Static site · no trackers · no cookies</span></div>
+  </div>
+</footer>
+<button class="ask-launch" type="button" aria-expanded="false" aria-controls="ask-panel"><img src="./assets/img/mark-64.webp" width="28" height="28" alt="">Ask ShultisLabs</button>
+<section class="ask-panel" id="ask-panel" role="dialog" aria-label="Ask ShultisLabs" hidden>
+  <div class="ask-head"><div><strong>Ask ShultisLabs</strong><div class="st">CONNECTING…</div></div><button class="ask-close" type="button" aria-label="Close">×</button></div>
+  <div class="ask-log" aria-live="polite"></div>
+  <div class="ask-chips"><button type="button">What was the MCP fix?</button><button type="button">Explain the evidence method</button><button type="button">Is Josh available to hire?</button></div>
+  <form class="ask-form"><label class="skip" for="ask-q">Question</label><input id="ask-q" type="text" maxlength="600" autocomplete="off" placeholder="Ask about Josh's public research…"><button type="submit">Ask</button></form>
+  <div class="ask-note">Answers cite public pages only. Don't share secrets or private vulnerability details here.</div>
+</section>
+</body>
+</html>
