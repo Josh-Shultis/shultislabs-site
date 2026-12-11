@@ -1,0 +1,5 @@
+Contact: mailto:research@shultislabs.com
+Policy: https://shultislabs.com/disclosure/
+Canonical: https://shultislabs.com/.well-known/security.txt
+Preferred-Languages: en
+Expires: 2027-09-10T00:00:00.000Z
