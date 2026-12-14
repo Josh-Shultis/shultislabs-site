@@ -3,8 +3,8 @@ HOME = """
   <div class="wrap">
     <div>
       <div class="eyebrow">Independent AI security researcher · Edmonton, Canada</div>
-      <h1>Survey-grade evidence for <span class="hl">AI security.</span></h1>
-      <p class="lede">I prove what AI agents <strong>actually did</strong>. I test how assistants handle untrusted content, connected tools and other people's data, and I report only what HTTP traces, native app state and matched controls can prove.</p>
+      <h1>Proof of what <span class="hl">AI agents actually do.</span></h1>
+      <p class="lede">I investigate how AI assistants process untrusted content, invoke connected tools and act with a user's permissions. I trace the chain from source and request through tool execution to native application state, using controlled tests and independent evidence.</p>
       <p class="lede">Fifteen years as a land surveyor taught me that a measurement nobody else can retrace isn't a measurement.</p>
       <div class="btns">
         <a class="btn primary" href="{r}work/mcp-filesystem-effective-roots/">Read the MCP case study →</a>
@@ -107,6 +107,12 @@ HOME = """
         <h3><a href="{r}tools/#evidence-ledger">Evidence Ledger</a></h3>
         <p>Curates report evidence by exact bytes, never by filename, and stops for manual review instead of inventing a choice.</p>
         <span class="badge b-syn">Synthetic data</span>
+      </article>
+      <article class="card link">
+        <div class="meta">DEPLOYED PROJECT · TYPESCRIPT · CLOUDFLARE</div>
+        <h3><a href="https://ask.shultislabs.com/">Ask ShultisLabs research agent</a></h3>
+        <p>A live, citation-grounded assistant over a controlled public corpus, with deterministic retrieval, layered prompt-injection protections, a restricted write path and web-security controls.</p>
+        <span class="badge b-syn">Public corpus</span>
       </article>
     </div>
   </div>
