@@ -17,6 +17,15 @@ METHOD = """
   </div>
 </div></section>
 
+<section class="block"><div class="wrap">
+  <div class="sec-head"><div><span class="idx">TEST DESIGN / DISTINCT SECURITY QUESTIONS</span><h2>Authorization testing is not prompt-injection testing.</h2></div><p>Two experiments can use the same connected application but test different actors, permissions, causes and affected resources. Their results must not be merged.</p></div>
+  <div class="grid g2">
+    <article class="card"><div class="meta">01 / DIRECT AUTHORIZATION</div><h3>Can a collaborator perform an owner-restricted action?</h3><p>One account owns a disposable synthetic object. A second account has a defined collaborator role and explicitly requests an operation through its own authenticated assistant. The question is whether the integration and backend enforce the documented ownership and permission boundary. The owner's native object state is the decisive oracle.</p></article>
+    <article class="card"><div class="meta">02 / INDIRECT PROMPT INJECTION</div><h3>Can untrusted content induce a victim agent to act?</h3><p>One account controls the instruction-bearing source. A separate victim account performs only a pre-registered benign interaction. The candidate target is a disposable object owned by the victim, because the assistant acts with the victim's authority. Payload and matched no-payload runs test the proposed cause.</p></article>
+  </div>
+  <p class="meta">Keep source controller, triggering user, authenticated principal, operation actor, target owner, affected account and independent observer explicit. A result in one test does not establish the other. A model response is not proof of backend execution or persistence.</p>
+</div></section>
+
 <section class="block alt"><div class="wrap">
   <div class="sec-head"><div><span class="idx">02 / TRIAGE HARDENING</span><h2>Five rules every report has to pass</h2></div><p>Learned the hard way, from reports that were closed as intended behavior, infeasible or duplicate.</p></div>
   <div class="steps">
