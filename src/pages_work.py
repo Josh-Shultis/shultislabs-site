@@ -27,6 +27,10 @@ WORK = """
       <h3><a href="https://github.com/Josh-Shultis/evidence-ledger">Same filename, different evidence</a></h3>
       <p>A synthetic corpus where one case has a clear lead report and another deliberately doesn't, so the tool takes the NEEDS_MANUAL_REVIEW path instead of guessing.</p>
       <span class="badge b-syn">Synthetic</span></article>
+    <article class="card link"><div class="meta">DEPLOYED PROJECT · TYPESCRIPT · CLOUDFLARE</div>
+      <h3><a href="https://ask.shultislabs.com/">Ask ShultisLabs research agent</a></h3>
+      <p>A live citation-grounded assistant over a controlled public corpus, with deterministic retrieval, layered prompt-injection protections, a confirmation-gated write path, restricted APIs and browser security controls. <a href="https://github.com/Josh-Shultis/shultislabs-ask-agent">Review the public source</a>.</p>
+      <span class="badge b-syn">Public corpus</span></article>
   </div>
 </div></section>
 
