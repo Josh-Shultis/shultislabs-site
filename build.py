@@ -9,7 +9,7 @@ import argparse, os, shutil, sys, datetime
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
 from layout import page, SITE, EMAIL
 from pages_home import HOME
-from pages_work import WORK, CASE_MCP, NOTE_RENDER, NOTE_TWO
+from pages_work import WORK, CASE_MCP, CASE_AUTH, NOTE_RENDER, NOTE_TWO
 from pages_rest import METHOD, TOOLS, ABOUT, CONTACT, DISCLOSURE, NOT_FOUND
 
 PAGES = [
@@ -18,6 +18,8 @@ PAGES = [
     ("work/", "Work", "Case studies, runnable synthetic investigations, method notes and a public disclosure ledger from Josh Shultis.", WORK, "0.9"),
     ("work/mcp-filesystem-effective-roots/", "Case study: MCP filesystem effective allowlist",
      "How an operator-visibility gap in the official MCP filesystem server went from issue #4912 to PR #5390 to a credit in the v2.3.0 release notes.", CASE_MCP, "0.9"),
+    ("work/agent-authorization/", "Case study: reconstructing an agentic AI authorization claim",
+     "A synthetic, interactive 8-stage evidence ledger showing why an agent's 'review completed' message and a nearby success record do not establish an unauthorized action.", CASE_AUTH, "0.8"),
     ("methodology/", "Methodology", "The ShultisLabs evidence standard: VERIFIED, CORROBORATED, INFERENCE, MISSING and CONTRADICTED claim statuses, triage-hardening rules and local-first evidence handling.", METHOD, "0.8"),
     ("tools/", "Tools", "Security RAG demo and Evidence Ledger: public, CI-tested, local-first tools for reviewable security investigations.", TOOLS, "0.8"),
     ("about/", "About", "Josh Shultis: 15+ years in land surveying, now an independent AI/LLM and application-security researcher in Edmonton, Alberta.", ABOUT, "0.7"),

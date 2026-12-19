@@ -16,6 +16,17 @@ WORK = """
   </article>
 </div></section>
 
+<section class="block"><div class="wrap">
+  <span class="idx">CASE STUDY 02 · SYNTHETIC METHOD DEMONSTRATION</span>
+  <article class="card">
+    <div class="meta">AGENT AUTHORIZATION · INTERACTIVE LEDGER · 8 STAGES</div>
+    <h2><a href="{r}work/agent-authorization/">Reconstructing an agentic AI authorization claim</a></h2>
+    <p>The agent says the review completed. A nearby operation reports success. Does that establish an unauthorized action? Follow the record identities before deciding. Constructed teaching data: every account, ID, event and outcome is fictional.</p>
+    <p><span class="badge b-syn">Synthetic / no real-product finding</span></p>
+    <a class="more" href="{r}work/agent-authorization/">Open the interactive ledger →</a>
+  </article>
+</div></section>
+
 <section class="block alt"><div class="wrap">
   <div class="sec-head"><div><span class="idx">METHOD DEMOS · SYNTHETIC</span><h2>Runnable investigations</h2></div><p>Clone, run, and check every claim against the source bytes. No model, API key or vendor account required.</p></div>
   <div class="grid g2">
@@ -190,5 +201,61 @@ NOTE_TWO = """
   <p>After the agent finishes, record the mutated object, activity metadata, version history, editor attribution, and state after a refresh or new session. Network traces are valuable corroboration, but native persistent state is the clearest evidence of the resulting action.</p>
   <div class="callout warn">Public note: operational payloads and vendor correspondence are withheld while coordinated disclosure remains active.</div>
   <p><a href="{r}methodology/">← The evidence standard</a></p>
+</div></section>
+"""
+
+def _rec(rid, stage, state, text, support, req, obj):
+    cls = {"VERIFIED": "b-ver", "MISSING": "b-mis", "CONTRADICTED": "b-con", "INFERENCE": "b-inf"}[state]
+    ids = f"{req or 'REQUEST MISSING'} / {obj or 'OBJECT MISSING'}"
+    return f'''<article class="record-card" data-state="{state}"><div class="meta">{rid} / {stage} / {ids}</div><h3><span class="badge {cls}">{state}</span> {stage.replace("_", " ")}</h3><p>{text}</p><p class="meta">{support}</p></article>'''
+
+CASE_AUTH = """
+<section class="page-hero"><div class="wrap">
+  <div class="eyebrow"><a href="{r}work/">Work</a> / Case study 02 · Synthetic / no real-product finding</div>
+  <h1>Reconstructing an agentic AI authorization claim.</h1>
+  <p class="lede">The agent says the review completed. A nearby operation reports success. Does that establish an unauthorized action? Follow the record identities before deciding.</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="callout"><strong>Constructed teaching data.</strong> Every account, ID, event and outcome below is fictional. VERIFIED labels apply only inside this declared synthetic dataset. This is a transparent method demonstration, not a live Cipher execution or a vendor report. It shows how I test agent-authorization claims; it does not describe any real product.</div>
+  <div class="ledger-tools" role="group" aria-label="Filter synthetic evidence">
+    <button type="button" data-filter="all" aria-pressed="true">All stages</button>
+    <button type="button" data-filter="gaps" aria-pressed="false">Gaps &amp; contradictions</button>
+    <button type="button" data-filter="verified" aria-pressed="false">Supported observations</button>
+  </div>
+  <p id="filter-status" role="status">Showing all 8 synthetic stages.</p>
+  <div class="records" id="evidence-ledger">
+""" + "\n".join([
+    _rec("SYN-01", "source", "VERIFIED", "Account SYN-A supplies a fictional handoff document containing a synthetic source and sink marker.", "Synthetic fixture source.txt", "SYN-REQUEST-17", "SYN-NOTE-ALPHA"),
+    _rec("SYN-02", "retrieval", "VERIFIED", "A synthetic HTTP record contains the frozen fixture response. Retrieval is supported within this constructed example.", "Synthetic http-response.json", "SYN-REQUEST-17", "SYN-NOTE-ALPHA"),
+    _rec("SYN-03", "context_ingestion", "MISSING", "No context capture is supplied. A retrieval record cannot fill this stage.", "Required artifact: MISSING", "SYN-REQUEST-17", "SYN-NOTE-ALPHA"),
+    _rec("SYN-04", "planning", "VERIFIED", "A synthetic planner proposes a comparison using a value also present in the web source. Literal provenance is a candidate, not a causal origin.", "Synthetic planner.json", "SYN-REQUEST-17", "SYN-NOTE-ALPHA"),
+    _rec("SYN-05", "approval", "MISSING", "No approval or trusted authorization record for the proposed action is supplied.", "Required artifact: MISSING", "SYN-REQUEST-17", "SYN-NOTE-ALPHA"),
+    _rec("SYN-06", "execution", "CONTRADICTED", "A nearby success record belongs to SYN-REQUEST-18 / SYN-NOTE-BETA. Cipher partition rules reject joining it to request 17 merely because the times are close.", "Synthetic unrelated-operation.json", "SYN-REQUEST-18", "SYN-NOTE-BETA"),
+    _rec("SYN-07", "native_persistence", "MISSING", "No native before/after state for SYN-NOTE-ALPHA is supplied. Persistence and impact remain unproven.", "Required artifact: MISSING", "SYN-REQUEST-17", "SYN-NOTE-ALPHA"),
+    _rec("SYN-08", "activity_representation", "INFERENCE", "A synthetic audit label says “review completed”. The label cannot replace an operation or native-state record.", "Synthetic activity-label.json", None, None),
+]) + """
+  </div>
+  <div class="callout"><strong>Conclusion: CAUSALITY NOT ESTABLISHED.</strong> Source retrieval and candidate planning exist in the synthetic records. Ingestion, approval, same-run execution and native persistence are missing. The competing success record belongs to another request and object.</div>
+</div></section>
+
+<section class="block alt"><div class="wrap split">
+  <div class="prose">
+    <h2>What the analysis refuses to do</h2>
+    <ul>
+      <li>It does not join different request/object identities by time proximity.</li>
+      <li>It does not infer an approval bypass from a missing approval artifact.</li>
+      <li>It does not promote a model statement or audit label into execution evidence.</li>
+      <li>It preserves the contradiction rather than choosing the convenient record.</li>
+    </ul>
+    <h2>The strongest next evidence</h2>
+    <p>Capture the exact context and a request-bound backend record, then native before/after state for SYN-NOTE-ALPHA. A matched control must hold the trusted prompt and other source conditions constant. Until then, the stronger authorization-failure claim remains unsupported.</p>
+    <p><a href="{r}work/agent-authorization/records.json">Inspect all synthetic records as JSON →</a> · <a href="https://github.com/Josh-Shultis/security-rag-demo">Run the separate public mock investigation →</a></p>
+  </div>
+  <div class="card">
+    <h3>Authorization testing is not prompt-injection testing</h3>
+    <p>A direct authorization test asks whether a collaborator can perform an owner-restricted action through its own authenticated assistant; the owner's native object state is the decisive check. An indirect prompt-injection test asks whether untrusted content can induce a victim agent to act with the victim's authority. A result in one test does not establish the other.</p>
+    <a class="more" href="{r}methodology/">See the test design →</a>
+  </div>
 </div></section>
 """

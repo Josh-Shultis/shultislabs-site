@@ -1,5 +1,9 @@
+# ShultisLabs — security headers (Cloudflare Workers Static Assets / Pages)
+# CSP notes: script-src allows the official Ask widget (https://ask.shultislabs.com/widget.js).
+# style-src allows exactly the one <style> block that widget injects, by hash. If ask.shultislabs.com
+# changes widget.js styling, recompute: the button still works, only its look degrades.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://github.com; font-src 'self'; connect-src 'self' https://ask.shultislabs.com; manifest-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://ask.shultislabs.com; style-src 'self' 'sha256-Yu9TeD2ljcxCO4IABthJU9JJv5FL5wrCyr/n3d84K6o='; img-src 'self' https://github.com https://ask.shultislabs.com; font-src 'self'; connect-src 'self'; frame-src https://ask.shultislabs.com; manifest-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -15,5 +19,15 @@
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
 
+# Preview hosts must never be indexed (named placeholders; only one splat "*" is allowed per rule)
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://:version.:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
+
 https://:project.pages.dev/*
-  X-Robots-Tag: noindex
+  X-Robots-Tag: noindex, nofollow
+
+https://:alias.:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow

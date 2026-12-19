@@ -4,6 +4,7 @@ import json
 SITE = "https://shultislabs.com"
 EMAIL = "research@shultislabs.com"
 GITHUB = "https://github.com/Josh-Shultis"
+LINKEDIN = "https://www.linkedin.com/in/josh-shultis-ab42703b5/"
 NAV = [("Work", "work/"), ("Methodology", "methodology/"), ("Tools", "tools/"), ("About", "about/"), ("Contact", "contact/")]
 
 PERSON = {
@@ -18,7 +19,7 @@ PERSON = {
     "address": {"@type": "PostalAddress", "addressLocality": "Edmonton", "addressRegion": "AB", "addressCountry": "CA"},
     "knowsAbout": ["AI security", "LLM security", "Indirect prompt injection", "Agent tool authorization",
                    "Application security", "HTTP/API analysis", "Security evidence preservation", "Land surveying"],
-    "sameAs": [GITHUB],
+    "sameAs": [GITHUB, LINKEDIN],
 }
 
 
@@ -96,19 +97,16 @@ def page(path, title, desc, body, preview=False, jsonld=True, root=None):
       <div><h4>Elsewhere</h4><ul>
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
         <li><a href="{GITHUB}" rel="me">GitHub · Josh-Shultis</a></li>
+        <li><a href="{LINKEDIN}" rel="me">LinkedIn · Josh Shultis</a></li>
+        <li><a href="https://ask.shultislabs.com/" rel="noopener">Ask ShultisLabs (live agent)</a></li>
       </ul></div>
     </div>
     <div class="fine"><span>© 2026 Josh Shultis · ShultisLabs</span><span>Static site · no trackers · no cookies</span></div>
   </div>
 </footer>
-<button class="ask-launch" type="button" aria-expanded="false" aria-controls="ask-panel"><img src="{r}assets/img/mark-64.webp" width="28" height="28" alt="">Ask ShultisLabs</button>
-<section class="ask-panel" id="ask-panel" role="dialog" aria-label="Ask ShultisLabs" hidden>
-  <div class="ask-head"><div><strong>Ask ShultisLabs</strong><div class="st">CONNECTING…</div></div><button class="ask-close" type="button" aria-label="Close">×</button></div>
-  <div class="ask-log" aria-live="polite"></div>
-  <div class="ask-chips"><button type="button">What was the MCP fix?</button><button type="button">Explain the evidence method</button><button type="button">Is Josh available to hire?</button></div>
-  <form class="ask-form"><label class="skip" for="ask-q">Question</label><input id="ask-q" type="text" maxlength="600" autocomplete="off" placeholder="Ask about Josh's public research…"><button type="submit">Ask</button></form>
-  <div class="ask-note">Answers cite public pages only. Don't share secrets or private vulnerability details here.</div>
-</section>
+<noscript><a class="ask-noscript" href="https://ask.shultislabs.com/" rel="noopener">Ask ShultisLabs ↗</a></noscript>
+<!-- Official Ask ShultisLabs embed: floating button + iframe of https://ask.shultislabs.com/?embed=1 -->
+<script src="https://ask.shultislabs.com/widget.js" defer></script>
 </body>
 </html>
 """
