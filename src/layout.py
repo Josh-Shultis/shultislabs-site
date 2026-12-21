@@ -51,7 +51,7 @@ def page(path, title, desc, body, preview=False, jsonld=True, root=None):
 <meta property="og:image" content="{SITE}/assets/img/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ShultisLabs owl logo — survey-grade security evidence for AI agents">
+<meta property="og:image:alt" content="ShultisLabs owl logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{full_title}">
 <meta name="twitter:description" content="{desc}">
@@ -85,7 +85,7 @@ def page(path, title, desc, body, preview=False, jsonld=True, root=None):
     <div class="cols">
       <div>
         <img class="foot-logo" src="{r}assets/img/logo-full-800.webp" width="200" height="113" alt="ShultisLabs.com — Cyber Security Research" loading="lazy">
-        <p>Survey-grade evidence for AI/LLM and application security. Independent research by Josh Shultis, Edmonton, Alberta, Canada.</p>
+        <p>Evidence-backed AI and application security research. Independent research by Josh Shultis, Edmonton, Alberta, Canada.</p>
       </div>
       <div><h4>Site</h4><ul>{''.join(f'<li><a href="{r}{h}">{n}</a></li>' for n, h in NAV)}</ul></div>
       <div><h4>Trust</h4><ul>

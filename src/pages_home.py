@@ -2,10 +2,9 @@ HOME = """
 <section class="hero">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Independent AI security researcher · Edmonton, Canada</div>
+      <div class="eyebrow">Independent AI &amp; application security researcher · Edmonton, Canada</div>
       <h1>Proof of what <span class="hl">AI agents actually do.</span></h1>
       <p class="lede">I investigate how AI assistants process untrusted content, invoke connected tools and act with a user's permissions. I trace the chain from source and request through tool execution to native application state, using controlled tests and independent evidence.</p>
-      <p class="lede">Fifteen years as a land surveyor taught me that a measurement nobody else can retrace isn't a measurement.</p>
       <div class="btns">
         <a class="btn primary" href="{r}work/mcp-filesystem-effective-roots/">Read the MCP case study →</a>
         <a class="btn" href="{r}methodology/">See my evidence standard</a>
@@ -60,33 +59,10 @@ HOME = """
   </div>
 </section>
 
-<section class="block alt">
-  <div class="wrap split">
-    <div>
-      <span class="idx">02 / WHY SURVEYING</span>
-      <h2>A survey that doesn't close doesn't get signed.</h2>
-      <p class="lede">Surveyors work from control points, take redundant measurements, keep field notes that hold up in court, and hand in plans another professional can retrace years later. That's the discipline AI-agent security reporting is missing.</p>
-      <a class="more" href="{r}about/">Read the story →</a>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Surveying practice</th><th>Security equivalent</th></tr></thead>
-        <tbody>
-          <tr><td>A traverse must close within tolerance</td><td>Every claim chain closes: source → retrieval → plan → execution → persistence</td></tr>
-          <tr><td>Control points &amp; redundant measurements</td><td>Matched controls, fresh canaries, two-account setups</td></tr>
-          <tr><td>Field notes as legal evidence</td><td>Hashed originals, timestamps, preserved failed tests</td></tr>
-          <tr><td>Plans stamped only after independent check</td><td>Challenger and verifier passes; a human decides</td></tr>
-          <tr><td>Retraceable by another surveyor</td><td>Reproducible by a triager without guessing</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
 <section class="block">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="idx">03 / SELECTED WORK</span><h2>Real results first. Method demos second.</h2></div>
+      <div><span class="idx">02 / SELECTED WORK</span><h2>Real results first. Method demos second.</h2></div>
       <a class="more" href="{r}work/">All work →</a>
     </div>
     <div class="grid g3">
@@ -94,7 +70,8 @@ HOME = """
         <div class="meta">CASE STUDY 01 · OPEN SOURCE · 2026</div>
         <h3><a href="{r}work/mcp-filesystem-effective-roots/">MCP filesystem: making the effective allowlist visible</a></h3>
         <p>An operator-visibility gap in the official MCP filesystem server, reported, retested, fixed by the maintainer in PR #5390 and credited in v2.3.0.</p>
-        <span class="badge b-ver">Fixed · Credited</span>
+        <p>Separately, I documented Windows filesystem access-boundary behavior before upstream read hardening. The release credit above is for the logging report.</p>
+        <span class="badge b-ver">Logging report credited</span>
       </article>
       <article class="card link">
         <div class="meta">TOOL · PUBLIC · PYTHON</div>
@@ -121,7 +98,7 @@ HOME = """
 <section class="block alt">
   <div class="wrap split">
     <div>
-      <span class="idx">04 / THE QUESTION</span>
+      <span class="idx">03 / THE QUESTION</span>
       <h2>Did the agent act, or just say it did?</h2>
       <p class="lede">A model response is the start of a question, not the answer. Retrieval, planning, execution and persistence each need their own evidence, and every claim in a report carries its status.</p>
       <a class="btn" href="{r}methodology/">The evidence standard →</a>
