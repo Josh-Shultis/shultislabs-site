@@ -13,7 +13,7 @@ from pages_work import WORK, CASE_MCP, NOTE_RENDER, NOTE_TWO
 from pages_rest import METHOD, TOOLS, ABOUT, CONTACT, DISCLOSURE, NOT_FOUND
 
 PAGES = [
-    ("", "Josh Shultis — Survey-Grade Evidence for AI Security · ShultisLabs",
+    ("", "Josh Shultis — AI & Application Security Research · ShultisLabs",
      "Independent AI/LLM and application-security researcher in Edmonton, Canada. I prove what AI agents actually did, with traces, native state and matched controls.", HOME, "1.0"),
     ("work/", "Work", "Case studies, runnable synthetic investigations, method notes and a public disclosure ledger from Josh Shultis.", WORK, "0.9"),
     ("work/mcp-filesystem-effective-roots/", "Case study: MCP filesystem effective allowlist",
