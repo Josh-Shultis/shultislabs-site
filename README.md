@@ -27,20 +27,33 @@ All internal links are relative, so the same pages work at `/` (Cloudflare Pages
 ## Deploy
 
 * **Preview:** the `gh-pages` branch holds the `noindex` preview build (`python3 build.py --preview --base /shultislabs-site/ --out _site`). To automate it, move `deploy/github-pages-workflow.yml` to `.github/workflows/` (needs a token with `workflow` scope) and switch Pages to "GitHub Actions".
-* **Production (Cloudflare Pages):** create a Pages project from this repo with build command
-  `python3 build.py` and output directory `public`. `_headers` (strict CSP, HSTS, etc.) and `_redirects`
-  (old URLs -> new structure) are Cloudflare Pages features. Then attach the custom domain `shultislabs.com`.
+* **Workers Static Assets (Step 1 preview):** `wrangler.jsonc` serves `public/` directly (no Worker script),
+  `not_found_handling: "404-page"`, Worker name `shultislabs-site`, no routes or custom domains.
 
-## Ask ShultisLabs widget contract
+  ```sh
+  python3 build.py
+  npx wrangler deploy --dry-run          # validate
+  npx wrangler dev --local              # local preview with _headers/_redirects applied
+  npx wrangler deploy                   # -> https://shultislabs-site.<account>.workers.dev (only when approved)
+  ```
 
-`public/assets/js/site.js` talks to `https://ask.shultislabs.com`:
+  `_headers` adds `X-Robots-Tag: noindex, nofollow` on `*.workers.dev` and `*.pages.dev` hosts only.
+* **Production (Cloudflare Pages, alternative):** build command `python3 build.py`, output directory `public`.
+  `_headers` and `_redirects` work on both Pages and Workers Static Assets.
 
-* `GET /health` -> any 200 means live.
-* `POST /api/ask` with `{"question": "..."}` -> `{"answer": "...", "sources": [{"title": "...", "url": "https://..."}]}`
-* CORS must allow `https://shultislabs.com` (and `https://josh-shultis.github.io` for the preview).
+## Ask ShultisLabs widget
 
-If the worker is unreachable the drawer switches to curated offline answers. Answers are rendered with
-`textContent` only; source links must be https.
+Every page loads the official embed: `<script src="https://ask.shultislabs.com/widget.js" defer></script>`.
+It renders a floating button and an iframe of `https://ask.shultislabs.com/?embed=1`; the agent itself uses
+`POST /api/chat` and `GET /healthz`. If the script fails to load, `site.js` shows a plain link to the live agent.
+
+CSP (`public/_headers`) allows the widget script, its iframe, its button image, and the single `<style>` block it
+injects (by sha256 hash). If the widget's styling changes upstream, recompute the hash.
+
+Known limitation: the agent's `frame-ancestors` allows only `shultislabs.com`, `*.shultislabs.com` and `*.pages.dev`.
+On `*.workers.dev` (and localhost) the widget button appears but the chat iframe is refused. Fix on the agent side by
+adding the preview origin (e.g. `https://shultislabs-site.<account>.workers.dev`) via its `EXTRA_ORIGINS`, or preview on a
+`*.pages.dev` host.
 
 ## Content rules
 

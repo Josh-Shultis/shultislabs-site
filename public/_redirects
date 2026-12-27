@@ -1,13 +1,17 @@
 # Old portfolio URLs -> new structure (Cloudflare Pages)
 /disclosure.html                              /disclosure/                               301
 /research/                                    /methodology/                              301
+/research/mcp-filesystem-logging/             /work/mcp-filesystem-effective-roots/      301
+/research/mcp-filesystem-logging              /work/mcp-filesystem-effective-roots/      301
 /research                                     /methodology/                              301
 /projects/                                    /tools/                                    301
 /projects                                     /tools/                                    301
 /case-studies/                                /work/                                     301
-/case-studies/*                               /work/                                     301
+/case-studies/agent-authorization/            /work/agent-authorization/                 301
+/case-studies/agent-authorization             /work/agent-authorization/                 301
 /research/rendering-vs-instruction.html       /notes/rendering-vs-instruction/           301
 /research/action-provenance.html              /notes/two-account-action-provenance/      301
+/case-studies/*                               /work/                                     301
 # Lab fixtures (/lab/, /research/ipi-lab/*, /research/url-tests/*, /research/continuity-handoff/*,
 # /research/continuity-study/) are intentionally NOT hosted here; they 404 until a separate,
 # noindex lab.shultislabs.com is approved.

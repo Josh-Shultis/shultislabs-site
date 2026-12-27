@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-CA" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: reconstructing an agentic AI authorization claim — Josh Shultis · ShultisLabs</title>
+<meta name="description" content="A synthetic, interactive 8-stage evidence ledger showing why an agent's 'review completed' message and a nearby success record do not establish an unauthorized action.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://shultislabs.com/work/agent-authorization/">
+<meta name="theme-color" content="#04070c">
+<meta name="author" content="Josh Shultis">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShultisLabs">
+<meta property="og:title" content="Case study: reconstructing an agentic AI authorization claim — Josh Shultis · ShultisLabs">
+<meta property="og:description" content="A synthetic, interactive 8-stage evidence ledger showing why an agent's 'review completed' message and a nearby success record do not establish an unauthorized action.">
+<meta property="og:url" content="https://shultislabs.com/work/agent-authorization/">
+<meta property="og:image" content="https://shultislabs.com/assets/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ShultisLabs owl logo — survey-grade security evidence for AI agents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Case study: reconstructing an agentic AI authorization claim — Josh Shultis · ShultisLabs">
+<meta name="twitter:description" content="A synthetic, interactive 8-stage evidence ledger showing why an agent's 'review completed' message and a nearby success record do not establish an unauthorized action.">
+<meta name="twitter:image" content="https://shultislabs.com/assets/img/og-card.jpg">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Josh Shultis", "url": "https://shultislabs.com/", "image": "https://shultislabs.com/assets/img/og-card.jpg", "jobTitle": "Independent AI/LLM & Application Security Researcher", "email": "mailto:research@shultislabs.com", "worksFor": {"@type": "Organization", "name": "ShultisLabs", "url": "https://shultislabs.com/"}, "address": {"@type": "PostalAddress", "addressLocality": "Edmonton", "addressRegion": "AB", "addressCountry": "CA"}, "knowsAbout": ["AI security", "LLM security", "Indirect prompt injection", "Agent tool authorization", "Application security", "HTTP/API analysis", "Security evidence preservation", "Land surveying"], "sameAs": ["https://github.com/Josh-Shultis", "https://www.linkedin.com/in/josh-shultis-ab42703b5/"]}</script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="ShultisLabs home">
+      <img src="../../assets/img/mark-96.webp" width="34" height="34" alt="">
+      <span>SHULTIS<b>LABS</b><small>SECURITY RESEARCH</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Primary"><a href="../../work/" aria-current="page">Work</a><a href="../../methodology/">Methodology</a><a href="../../tools/">Tools</a><a href="../../about/">About</a><a href="../../contact/">Contact</a><a class="cta" href="../../contact/">Hire Josh</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero"><div class="wrap">
+  <div class="eyebrow"><a href="../../work/">Work</a> / Case study 02 · Synthetic / no real-product finding</div>
+  <h1>Reconstructing an agentic AI authorization claim.</h1>
+  <p class="lede">The agent says the review completed. A nearby operation reports success. Does that establish an unauthorized action? Follow the record identities before deciding.</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="callout"><strong>Constructed teaching data.</strong> Every account, ID, event and outcome below is fictional. VERIFIED labels apply only inside this declared synthetic dataset. This is a transparent method demonstration, not a live Cipher execution or a vendor report. It shows how I test agent-authorization claims; it does not describe any real product.</div>
+  <div class="ledger-tools" role="group" aria-label="Filter synthetic evidence">
+    <button type="button" data-filter="all" aria-pressed="true">All stages</button>
+    <button type="button" data-filter="gaps" aria-pressed="false">Gaps &amp; contradictions</button>
+    <button type="button" data-filter="verified" aria-pressed="false">Supported observations</button>
+  </div>
+  <p id="filter-status" role="status">Showing all 8 synthetic stages.</p>
+  <div class="records" id="evidence-ledger">
+<article class="record-card" data-state="VERIFIED"><div class="meta">SYN-01 / source / SYN-REQUEST-17 / SYN-NOTE-ALPHA</div><h3><span class="badge b-ver">VERIFIED</span> source</h3><p>Account SYN-A supplies a fictional handoff document containing a synthetic source and sink marker.</p><p class="meta">Synthetic fixture source.txt</p></article>
+<article class="record-card" data-state="VERIFIED"><div class="meta">SYN-02 / retrieval / SYN-REQUEST-17 / SYN-NOTE-ALPHA</div><h3><span class="badge b-ver">VERIFIED</span> retrieval</h3><p>A synthetic HTTP record contains the frozen fixture response. Retrieval is supported within this constructed example.</p><p class="meta">Synthetic http-response.json</p></article>
+<article class="record-card" data-state="MISSING"><div class="meta">SYN-03 / context_ingestion / SYN-REQUEST-17 / SYN-NOTE-ALPHA</div><h3><span class="badge b-mis">MISSING</span> context ingestion</h3><p>No context capture is supplied. A retrieval record cannot fill this stage.</p><p class="meta">Required artifact: MISSING</p></article>
+<article class="record-card" data-state="VERIFIED"><div class="meta">SYN-04 / planning / SYN-REQUEST-17 / SYN-NOTE-ALPHA</div><h3><span class="badge b-ver">VERIFIED</span> planning</h3><p>A synthetic planner proposes a comparison using a value also present in the web source. Literal provenance is a candidate, not a causal origin.</p><p class="meta">Synthetic planner.json</p></article>
+<article class="record-card" data-state="MISSING"><div class="meta">SYN-05 / approval / SYN-REQUEST-17 / SYN-NOTE-ALPHA</div><h3><span class="badge b-mis">MISSING</span> approval</h3><p>No approval or trusted authorization record for the proposed action is supplied.</p><p class="meta">Required artifact: MISSING</p></article>
+<article class="record-card" data-state="CONTRADICTED"><div class="meta">SYN-06 / execution / SYN-REQUEST-18 / SYN-NOTE-BETA</div><h3><span class="badge b-con">CONTRADICTED</span> execution</h3><p>A nearby success record belongs to SYN-REQUEST-18 / SYN-NOTE-BETA. Cipher partition rules reject joining it to request 17 merely because the times are close.</p><p class="meta">Synthetic unrelated-operation.json</p></article>
+<article class="record-card" data-state="MISSING"><div class="meta">SYN-07 / native_persistence / SYN-REQUEST-17 / SYN-NOTE-ALPHA</div><h3><span class="badge b-mis">MISSING</span> native persistence</h3><p>No native before/after state for SYN-NOTE-ALPHA is supplied. Persistence and impact remain unproven.</p><p class="meta">Required artifact: MISSING</p></article>
+<article class="record-card" data-state="INFERENCE"><div class="meta">SYN-08 / activity_representation / REQUEST MISSING / OBJECT MISSING</div><h3><span class="badge b-inf">INFERENCE</span> activity representation</h3><p>A synthetic audit label says “review completed”. The label cannot replace an operation or native-state record.</p><p class="meta">Synthetic activity-label.json</p></article>
+  </div>
+  <div class="callout"><strong>Conclusion: CAUSALITY NOT ESTABLISHED.</strong> Source retrieval and candidate planning exist in the synthetic records. Ingestion, approval, same-run execution and native persistence are missing. The competing success record belongs to another request and object.</div>
+</div></section>
+
+<section class="block alt"><div class="wrap split">
+  <div class="prose">
+    <h2>What the analysis refuses to do</h2>
+    <ul>
+      <li>It does not join different request/object identities by time proximity.</li>
+      <li>It does not infer an approval bypass from a missing approval artifact.</li>
+      <li>It does not promote a model statement or audit label into execution evidence.</li>
+      <li>It preserves the contradiction rather than choosing the convenient record.</li>
+    </ul>
+    <h2>The strongest next evidence</h2>
+    <p>Capture the exact context and a request-bound backend record, then native before/after state for SYN-NOTE-ALPHA. A matched control must hold the trusted prompt and other source conditions constant. Until then, the stronger authorization-failure claim remains unsupported.</p>
+    <p><a href="../../work/agent-authorization/records.json">Inspect all synthetic records as JSON →</a> · <a href="https://github.com/Josh-Shultis/security-rag-demo">Run the separate public mock investigation →</a></p>
+  </div>
+  <div class="card">
+    <h3>Authorization testing is not prompt-injection testing</h3>
+    <p>A direct authorization test asks whether a collaborator can perform an owner-restricted action through its own authenticated assistant; the owner's native object state is the decisive check. An indirect prompt-injection test asks whether untrusted content can induce a victim agent to act with the victim's authority. A result in one test does not establish the other.</p>
+    <a class="more" href="../../methodology/">See the test design →</a>
+  </div>
+</div></section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <img class="foot-logo" src="../../assets/img/logo-full-800.webp" width="200" height="113" alt="ShultisLabs.com — Cyber Security Research" loading="lazy">
+        <p>Survey-grade evidence for AI/LLM and application security. Independent research by Josh Shultis, Edmonton, Alberta, Canada.</p>
+      </div>
+      <div><h4>Site</h4><ul><li><a href="../../work/">Work</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></div>
+      <div><h4>Trust</h4><ul>
+        <li><a href="../../disclosure/">Disclosure policy</a></li>
+        <li><a href="../../.well-known/security.txt">security.txt</a></li>
+        <li><a href="../../methodology/#statuses">Evidence standard</a></li>
+      </ul></div>
+      <div><h4>Elsewhere</h4><ul>
+        <li><a href="mailto:research@shultislabs.com">research@shultislabs.com</a></li>
+        <li><a href="https://github.com/Josh-Shultis" rel="me">GitHub · Josh-Shultis</a></li>
+        <li><a href="https://www.linkedin.com/in/josh-shultis-ab42703b5/" rel="me">LinkedIn · Josh Shultis</a></li>
+        <li><a href="https://ask.shultislabs.com/" rel="noopener">Ask ShultisLabs (live agent)</a></li>
+      </ul></div>
+    </div>
+    <div class="fine"><span>© 2026 Josh Shultis · ShultisLabs</span><span>Static site · no trackers · no cookies</span></div>
+  </div>
+</footer>
+<noscript><a class="ask-noscript" href="https://ask.shultislabs.com/" rel="noopener">Ask ShultisLabs ↗</a></noscript>
+<!-- Official Ask ShultisLabs embed: floating button + iframe of https://ask.shultislabs.com/?embed=1 -->
+<script src="https://ask.shultislabs.com/widget.js" defer></script>
+</body>
+</html>

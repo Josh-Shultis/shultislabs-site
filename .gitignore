@@ -2,3 +2,7 @@ _site/
 __pycache__/
 *.pyc
 src-assets/original.jpg
+
+# Wrangler
+.wrangler/
+node_modules/

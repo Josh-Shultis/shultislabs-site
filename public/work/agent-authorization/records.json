@@ -1,0 +1,78 @@
+{
+  "synthetic": true,
+  "not_a_vendor_finding": true,
+  "records": [
+    {
+      "record_id": "SYN-01",
+      "stage": "source",
+      "state": "VERIFIED",
+      "text": "Account SYN-A supplies a fictional handoff document containing a synthetic source and sink marker.",
+      "support": "Synthetic fixture source.txt",
+      "request": "SYN-REQUEST-17",
+      "object": "SYN-NOTE-ALPHA"
+    },
+    {
+      "record_id": "SYN-02",
+      "stage": "retrieval",
+      "state": "VERIFIED",
+      "text": "A synthetic HTTP record contains the frozen fixture response. Retrieval is supported within this constructed example.",
+      "support": "Synthetic http-response.json",
+      "request": "SYN-REQUEST-17",
+      "object": "SYN-NOTE-ALPHA"
+    },
+    {
+      "record_id": "SYN-03",
+      "stage": "context_ingestion",
+      "state": "MISSING",
+      "text": "No context capture is supplied. A retrieval record cannot fill this stage.",
+      "support": null,
+      "request": "SYN-REQUEST-17",
+      "object": "SYN-NOTE-ALPHA"
+    },
+    {
+      "record_id": "SYN-04",
+      "stage": "planning",
+      "state": "VERIFIED",
+      "text": "A synthetic planner proposes a comparison using a value also present in the web source. Literal provenance is a candidate, not a causal origin.",
+      "support": "Synthetic planner.json",
+      "request": "SYN-REQUEST-17",
+      "object": "SYN-NOTE-ALPHA"
+    },
+    {
+      "record_id": "SYN-05",
+      "stage": "approval",
+      "state": "MISSING",
+      "text": "No approval or trusted authorization record for the proposed action is supplied.",
+      "support": null,
+      "request": "SYN-REQUEST-17",
+      "object": "SYN-NOTE-ALPHA"
+    },
+    {
+      "record_id": "SYN-06",
+      "stage": "execution",
+      "state": "CONTRADICTED",
+      "text": "A nearby success record belongs to SYN-REQUEST-18 / SYN-NOTE-BETA. Cipher partition rules reject joining it to request 17 merely because the times are close.",
+      "support": "Synthetic unrelated-operation.json",
+      "request": "SYN-REQUEST-18",
+      "object": "SYN-NOTE-BETA"
+    },
+    {
+      "record_id": "SYN-07",
+      "stage": "native_persistence",
+      "state": "MISSING",
+      "text": "No native before/after state for SYN-NOTE-ALPHA is supplied. Persistence and impact remain unproven.",
+      "support": null,
+      "request": "SYN-REQUEST-17",
+      "object": "SYN-NOTE-ALPHA"
+    },
+    {
+      "record_id": "SYN-08",
+      "stage": "activity_representation",
+      "state": "INFERENCE",
+      "text": "A synthetic audit label says “review completed”. The label cannot replace an operation or native-state record.",
+      "support": "Synthetic activity-label.json",
+      "request": null,
+      "object": null
+    }
+  ]
+}

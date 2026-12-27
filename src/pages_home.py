@@ -8,7 +8,7 @@ HOME = """
       <p class="lede">Fifteen years as a land surveyor taught me that a measurement nobody else can retrace isn't a measurement.</p>
       <div class="btns">
         <a class="btn primary" href="{r}work/mcp-filesystem-effective-roots/">Read the MCP case study →</a>
-        <a class="btn" href="{r}methodology/">See my evidence standard</a>
+        <a class="btn" href="{r}work/agent-authorization/">Explore the authorization case</a>
         <a class="btn" href="{r}contact/">Hire me</a>
       </div>
     </div>
@@ -21,27 +21,32 @@ HOME = """
   </div>
 </section>
 
-<div class="proof" aria-label="Verified proof">
+<div class="proof" aria-label="Selected proof of work">
   <div class="wrap">
-    <a href="https://github.com/modelcontextprotocol/servers/releases/tag/v2.3.0">
-      <div class="k"><span class="badge b-ver">Verified</span></div>
-      <div class="v">Credited in MCP servers v2.3.0 release notes</div>
-      <div class="s">Issue #4912 → PR #5390 merged</div>
+    <a href="{r}work/mcp-filesystem-effective-roots/">
+      <div class="k"><span class="badge b-ver">Upstream · Credited</span></div>
+      <div class="v">MCP servers PR #5390 · v2.3.0 credit</div>
+      <div class="s">Reported #4912; maintainer shipped the fix. 10/10 baseline checks passed.</div>
     </a>
-    <a href="https://github.com/Josh-Shultis/security-rag-demo">
-      <div class="k"><span class="badge b-ver">Public repo</span></div>
-      <div class="v">security-rag-demo</div>
-      <div class="s">Offline investigation, fixed control, CI</div>
+    <a href="{r}work/agent-authorization/">
+      <div class="k"><span class="badge b-syn">Case study · Synthetic</span></div>
+      <div class="v">Agent-authorization reconstruction</div>
+      <div class="s">8-stage ledger: causality not established</div>
     </a>
-    <a href="https://github.com/Josh-Shultis/evidence-ledger">
-      <div class="k"><span class="badge b-ver">Public repo</span></div>
+    <a href="{r}tools/#evidence-ledger">
+      <div class="k"><span class="badge b-ver">Public repo · CI</span></div>
       <div class="v">evidence-ledger</div>
       <div class="s">SHA-256 evidence curation, manual-review states</div>
     </a>
-    <a href="{r}methodology/#statuses">
-      <div class="k"><span class="badge b-ver">Standard</span></div>
-      <div class="v">VERIFIED · INFERENCE · MISSING</div>
-      <div class="s">Every claim carries its evidence status</div>
+    <a href="{r}tools/#security-rag-demo">
+      <div class="k"><span class="badge b-ver">Public repo · CI</span></div>
+      <div class="v">security-rag-demo</div>
+      <div class="s">Offline investigation, fixed control, CI</div>
+    </a>
+    <a href="https://ask.shultislabs.com/">
+      <div class="k"><span class="badge b-ver">Live · Cloudflare</span></div>
+      <div class="v">Ask ShultisLabs agent</div>
+      <div class="s">Citation-grounded answers from public research</div>
     </a>
   </div>
 </div>
@@ -106,6 +111,12 @@ HOME = """
         <div class="meta">TOOL · PUBLIC · PYTHON</div>
         <h3><a href="{r}tools/#evidence-ledger">Evidence Ledger</a></h3>
         <p>Curates report evidence by exact bytes, never by filename, and stops for manual review instead of inventing a choice.</p>
+        <span class="badge b-syn">Synthetic data</span>
+      </article>
+      <article class="card link">
+        <div class="meta">CASE STUDY 02 · METHOD DEMONSTRATION</div>
+        <h3><a href="{r}work/agent-authorization/">Reconstructing an agentic AI authorization claim</a></h3>
+        <p>The agent says the review completed and a nearby operation reports success. An interactive 8-stage ledger shows why that doesn't establish an unauthorized action.</p>
         <span class="badge b-syn">Synthetic data</span>
       </article>
       <article class="card link">
