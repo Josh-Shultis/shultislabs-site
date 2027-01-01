@@ -33,7 +33,7 @@ def diagram(mobile=False):
         box(28, 50, 270, "Raw evidence", "Frozen in read-only originals")
         arrow("M298 84 H338")
         box(342, 50, 650, "X79 on-demand inference host", "llama.cpp · dual-GPU Vulkan · 16 GB combined VRAM", True)
-        text(28, 145, "Sensitive evidence stays on the local machine. Raw captures never go to hosted models.")
+        text(28, 145, "By policy, raw captures (HAR, Burp, Takeout) stay on local machines and are not sent to hosted models.")
 
         line(28, 166, 992, 166)
         label(28, 197, "ONE BRAIN KNOWLEDGE PIPELINE")
@@ -41,7 +41,7 @@ def diagram(mobile=False):
             (28, 204, "Bronze", "Agent-owned inboxes", False),
             (278, 204, "Silver", "Proposals · hashes · review", False),
             (528, 204, "Owner decision", "Approve or reject", True),
-            (788, 204, "Gold", "Curated · controlled promotion", True),
+            (788, 204, "Gold", "Curated · controlled changes", True),
         ]
         for x, bw, t, s, e in nodes:
             box(x, 213, bw, t, s, e)
@@ -83,7 +83,11 @@ def diagram(mobile=False):
             ("X79 on-demand inference host", "Dual-GPU Vulkan · 16 GB VRAM", True),
         ])
         y += 26
-        text(170, y, "Raw captures stay local.", anchor="middle")
+        text(170, y, "By policy, raw captures (HAR, Burp, Takeout)", anchor="middle")
+        y += 19
+        text(170, y, "stay on local machines and are not sent", anchor="middle")
+        y += 19
+        text(170, y, "to hosted models.", anchor="middle")
         y += 20
         line(20, y, 320, y)
         y += 32
@@ -116,7 +120,7 @@ def diagram(mobile=False):
     bg = f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="14" fill="#070d14" stroke="#16302a"/>'
     return f'''<svg class="lab-diagram lab-diagram-{suffix}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-labelledby="lab-title-{suffix} lab-desc-{suffix}" font-family="ui-sans-serif,system-ui,sans-serif">
 <title id="lab-title-{suffix}">Research lab architecture</title>
-<desc id="lab-desc-{suffix}">Raw evidence remains frozen in restricted read-only originals. An on-demand dual-GPU workstation supports local inference. In the separate knowledge pipeline, new material is staged in agent-owned inboxes, proposals enter Silver with source and content hashes, and only an explicitly approved, hash-checked promotion can update Gold. Successful promotions create separate audit records. Case-scoped evidence search is read-only, research workflows are versioned, and a human owns the final disclosure decision.</desc>
+<desc id="lab-desc-{suffix}">Raw evidence remains frozen in restricted read-only originals. An on-demand dual-GPU workstation supports local inference. By policy, raw captures (HAR, Burp, Takeout) stay on local machines and are not sent to hosted models. In the separate knowledge pipeline, new material is staged in agent-owned inboxes, proposals enter Silver with source and content hashes, and only an explicitly approved, hash-checked promotion can update Gold. Successful promotions create separate audit records. Case-scoped evidence search is read-only, research workflows are versioned, and a human owns the final disclosure decision.</desc>
 <defs><marker id="{mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#22f080"/></marker></defs>
 {bg}
 {''.join(p)}
@@ -143,7 +147,7 @@ RESEARCH_LAB = """
   <div>
     <span class="idx">LOCAL INFERENCE</span>
     <h2 id="local-inference">Keeping sensitive evidence local</h2>
-    <p>I analyse sensitive evidence on my own machine. Raw captures never go to hosted models, and the original raw evidence stays frozen in read-only folders.</p>
+    <p>I analyse sensitive evidence on my own machine. By policy, raw captures (HAR, Burp, Takeout) stay on local machines and are not sent to hosted models. The original raw evidence stays frozen in read-only folders.</p>
   </div>
   <div class="prose">
     <p>The X79 Linux host is configured for on-demand local inference. It has 32 GB of system memory and 16 GB of combined GPU memory across two cards, using llama.cpp with Vulkan for model execution.</p>
@@ -170,6 +174,7 @@ RESEARCH_LAB = """
   </div>
   <div class="prose">
     <p>Approved knowledge search and case-scoped Security RAG are separate systems. QMD indexes approved wiki content and a separate skill registry; Security RAG exposes read-only retrieval scoped to the selected case. Raw HAR, Burp, Caido and Takeout material, cookies and tokens remain in restricted evidence storage and are not copied into the wiki or skill registry.</p>
+    <p>Security RAG retrieval defaults to BM25 keyword search over SQLite, and bge-small-en-v1.5 is an optional local dense model.</p>
     <p>The public <a href="https://github.com/Josh-Shultis/security-rag-demo">security-rag-demo</a> repository is a synthetic, CI-tested demonstration. Its benchmark measures source retrieval and abstention on a small fixture, not generated-answer correctness or production-corpus performance.</p>
   </div>
 </div></section>
