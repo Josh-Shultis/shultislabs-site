@@ -21,25 +21,25 @@ python3 build.py                                                   # production 
 python3 build.py --preview --base /shultislabs-site/ --out _site  # noindex preview (GitHub Pages)
 ```
 
-All internal links are relative, so the same pages work at `/` (Cloudflare Pages / shultislabs.com) and under
+All internal links are relative, so the same pages work at `/` (Cloudflare Workers Static Assets / shultislabs.com) and under
 `/shultislabs-site/` (GitHub Pages preview).
 
 ## Deploy
 
-* **Preview:** the `gh-pages` branch holds the `noindex` preview build (`python3 build.py --preview --base /shultislabs-site/ --out _site`). To automate it, move `deploy/github-pages-workflow.yml` to `.github/workflows/` (needs a token with `workflow` scope) and switch Pages to "GitHub Actions".
-* **Workers Static Assets (Step 1 preview):** `wrangler.jsonc` serves `public/` directly (no Worker script),
-  `not_found_handling: "404-page"`, Worker name `shultislabs-site`, no routes or custom domains.
+**Production:** `shultislabs-site` is served by Cloudflare Workers Static Assets. The Worker serves `public/` directly; there is no Worker application script. The production hostname `shultislabs.com` is already attached to this Worker through Cloudflare Dashboard. That custom-domain binding is managed there, not recreated in this repository.
 
-  ```sh
-  python3 build.py
-  npx wrangler deploy --dry-run          # validate
-  npx wrangler dev --local              # local preview with _headers/_redirects applied
-  npx wrangler deploy                   # -> https://shultislabs-site.<account>.workers.dev (only when approved)
-  ```
+A routine deployment updates the existing Worker and its static assets. It is not a DNS migration. Do not move the apex hostname to Cloudflare Pages or GitHub Pages, and do not edit DNS or custom-domain bindings as part of an ordinary content update.
 
-  `_headers` adds `X-Robots-Tag: noindex, nofollow` on `*.workers.dev` and `*.pages.dev` hosts only.
-* **Production (Cloudflare Pages, alternative):** build command `python3 build.py`, output directory `public`.
-  `_headers` and `_redirects` work on both Pages and Workers Static Assets.
+```sh
+python3 build.py
+npx wrangler deploy --dry-run          # validate the Worker bundle
+npx wrangler dev --local               # local preview with _headers/_redirects applied
+npx wrangler deploy                    # update the existing shultislabs-site Worker
+```
+
+**Previews:** `workers.dev` and preview URLs are separate test surfaces. `public/_headers` adds `X-Robots-Tag: noindex, nofollow` on `*.workers.dev` and `*.pages.dev` hosts. The historical Cloudflare Pages recovery preview and GitHub Pages project-path build are not production targets.
+
+Both `_headers` and `_redirects` are used by Workers Static Assets. Keep the existing Ask ShultisLabs widget CSP, the apex canonical URLs, and the current redirect map intact.
 
 ## Ask ShultisLabs widget
 

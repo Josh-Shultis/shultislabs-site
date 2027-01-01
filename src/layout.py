@@ -1,5 +1,6 @@
 """Shared layout for the ShultisLabs static site."""
 import json
+from datetime import date
 
 SITE = "https://shultislabs.com"
 EMAIL = "research@shultislabs.com"
@@ -101,7 +102,7 @@ def page(path, title, desc, body, preview=False, jsonld=True, root=None):
         <li><a href="https://ask.shultislabs.com/" rel="noopener">Ask ShultisLabs (live agent)</a></li>
       </ul></div>
     </div>
-    <div class="fine"><span>© 2026 Josh Shultis · ShultisLabs</span><span>Static site · no trackers · no cookies</span></div>
+    <div class="fine"><span>© {date.today().year} Josh Shultis · ShultisLabs</span><span>Static site · no trackers · no cookies</span></div>
   </div>
 </footer>
 <noscript><a class="ask-noscript" href="https://ask.shultislabs.com/" rel="noopener">Ask ShultisLabs ↗</a></noscript>

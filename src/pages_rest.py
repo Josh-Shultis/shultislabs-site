@@ -108,9 +108,27 @@ python3 -m venv .venv
   </div>
 </div></section>
 
+<section class="block alt" id="retrieval-benchmark"><div class="wrap">
+  <div class="sec-head">
+    <div><span class="idx">02 / REPRODUCIBLE MEASUREMENT</span><h2>Hybrid retrieval ranks known sources better — but abstains less reliably.</h2></div>
+    <p>A small, offline benchmark makes the trade-off visible instead of hiding the miss behind a single score.</p>
+  </div>
+  <p>The benchmark uses five fictional documents and seven hand-labeled queries: five with an expected source and two that the corpus cannot answer.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Measure</th><th>Exact baseline</th><th>Hybrid search</th></tr></thead>
+    <tbody>
+      <tr><td>Expected source ranked first (5 answerable queries)</td><td>3/5</td><td>5/5</td></tr>
+      <tr><td>Expected source in the first three results</td><td>3/5</td><td>5/5</td></tr>
+      <tr><td>Empty result on unanswerable queries (2 total)</td><td>2/2</td><td>1/2</td></tr>
+    </tbody>
+  </table></div>
+  <p>Hybrid search returned two related garden documents for the unanswerable query “Willow Garden admission price”; neither document contained a price. That is a real abstention weakness in this fixture, not an answer-generation result.</p>
+  <p class="meta">Scope: source retrieval on five synthetic documents only. The benchmark does not measure generated-answer correctness, citation accuracy, or generalization to larger corpora. <a href="https://github.com/Josh-Shultis/security-rag-demo/blob/main/docs/RETRIEVAL-BENCHMARK.md">Read the full method and results →</a> · <a href="https://github.com/Josh-Shultis/security-rag-demo/pull/2">Benchmark PR #2 →</a></p>
+</div></section>
+
 <section class="block alt" id="evidence-ledger"><div class="wrap split">
   <div>
-    <span class="idx">02 / PUBLIC</span>
+    <span class="idx">03 / PUBLIC</span>
     <h2>Evidence Ledger</h2>
     <p class="lede">Local evidence curation that never silently throws away important differences between files.</p>
     <ul class="prose">
@@ -131,7 +149,7 @@ python3 -m venv .venv
 </div></section>
 
 <section class="block"><div class="wrap">
-  <div class="sec-head"><div><span class="idx">03 / PRIVATE RESEARCH TOOLING</span><h2>What runs behind the reports</h2></div><p>Not published, because it operates on real evidence. Described here so the method is inspectable.</p></div>
+  <div class="sec-head"><div><span class="idx">04 / PRIVATE RESEARCH TOOLING</span><h2>What runs behind the reports</h2></div><p>Not published, because it operates on real evidence. Described here so the method is inspectable.</p></div>
   <div class="grid g3">
     <div class="card"><h3>Cipher evidence engine</h3><p>Read-only, source-referenced analysis: chronology, identifier partitions, missing stages, contradictions, controls, exact-value provenance. Time proximity never creates a causal edge.</p></div>
     <div class="card"><h3>Local research team</h3><p>Four role-separated passes (analyst, challenger, synthesizer, verifier) on a local inference backend, with checked outputs and bounded corrective retries.</p></div>
@@ -151,6 +169,8 @@ ABOUT = """
 <section class="block"><div class="wrap split">
   <div class="prose">
     <p>I test what happens when assistants like Gemini, Copilot, ChatGPT and Claude read untrusted content while holding a user's authority, and I build the tooling that turns messy traffic captures into evidence a triager can verify in minutes.</p>
+    <h2>Education &amp; earlier field work</h2>
+    <p>NAIT — Civil Survey Coursework.</p>
     <p>Before security research, I spent 15+ years in land surveying — background that carried over into an insistence on checkable measurements and clear records.</p>
     <p>My core question: when an AI system reads untrusted material, where does that content start influencing decisions made with a user's authority? Answering it honestly means separating what was retrieved, what was planned, what was executed and what persisted, and saying clearly what the evidence doesn't show.</p>
     <h2>How I use AI</h2>
@@ -165,14 +185,14 @@ ABOUT = """
     <div class="card">
       <h3>Verified record</h3>
       <ul class="prose">
-        <li>Credited in <a href="https://github.com/modelcontextprotocol/servers/releases/tag/v2.3.0">MCP servers v2.3.0</a> release notes for issue <a href="https://github.com/modelcontextprotocol/servers/issues/4912">#4912</a> (fixed in PR #5390).</li>
+        <li>Credited in <a href="https://github.com/modelcontextprotocol/servers/releases/tag/v2.3.0">MCP servers v2.3.0</a> release notes for issue <a href="https://github.com/modelcontextprotocol/servers/issues/4912">#4912</a>; maintainer <a href="https://github.com/cliffhall">@cliffhall</a> authored the logging improvement in <a href="https://github.com/modelcontextprotocol/servers/pull/5390">PR #5390</a>.</li>
         <li>Public, CI-tested tools: <a href="https://github.com/Josh-Shultis/security-rag-demo">security-rag-demo</a>, <a href="https://github.com/Josh-Shultis/evidence-ledger">evidence-ledger</a>.</li>
         <li>Coordinated disclosure with major AI vendors; details are published only after each report is closed.</li>
       </ul>
     </div>
     <div class="card">
       <h3>Toolkit</h3>
-      <ul class="tag-list"><li>Burp Suite</li><li>Caido</li><li>HAR analysis</li><li>Python</li><li>PowerShell</li><li>Linux &amp; Windows</li><li>Git</li><li>Ollama</li><li>llama.cpp</li><li>Qdrant</li><li>Network captures</li><li>Google Takeout forensics</li></ul>
+      <ul class="tag-list"><li>Burp Suite</li><li>Caido</li><li>HAR analysis</li><li>Python</li><li>PowerShell</li><li>TypeScript</li><li>Node.js compatibility</li><li>Linux &amp; Windows</li><li>Git</li><li>Ollama</li><li>llama.cpp</li><li>Qdrant</li><li>Network captures</li><li>Google Takeout forensics</li></ul>
     </div>
     <div class="card">
       <h3>Résumé</h3>

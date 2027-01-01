@@ -91,7 +91,7 @@ CASE_MCP = """
         <dt>Question</dt><dd>After client-provided MCP Roots change the filesystem server's allowlist, can an operator tell which directories are actually allowed, and why?</dd>
         <dt>Result</dt><dd>No. The server logged a count of valid roots, not the effective list or its source. Access control itself <strong>worked correctly</strong> and failed closed.</dd>
         <dt>Status</dt><dd><span class="badge b-ver">Fixed</span> <span class="badge b-ver">Credited in v2.3.0</span></dd>
-        <dt>My role</dt><dd>Reporter: found and documented the logging gap, ran access-control tests, and retested on the newer package. Maintainer Cliff Hall authored the fix in PR #5390.</dd>
+        <dt>My role</dt><dd>Reporter: found and documented the logging gap, ran access-control tests, and retested on the newer package. Maintainer <a href="https://github.com/cliffhall">@cliffhall</a> authored and merged <a href="https://github.com/modelcontextprotocol/servers/pull/5390">PR #5390, “feat(filesystem): log the effective allowed directories and their source”</a>. The change improved operator visibility; it did not alter access-control behavior.</dd>
         <dt>Report → fix</dt><dd>30 days to merge (2026-09-29 → 2026-10-29 UTC); released 2026-11-04 UTC.</dd>
       </dl>
     </div>

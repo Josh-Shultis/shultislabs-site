@@ -74,9 +74,27 @@ python3 -m venv .venv
   </div>
 </div></section>
 
+<section class="block alt" id="retrieval-benchmark"><div class="wrap">
+  <div class="sec-head">
+    <div><span class="idx">02 / REPRODUCIBLE MEASUREMENT</span><h2>Hybrid retrieval ranks known sources better — but abstains less reliably.</h2></div>
+    <p>A small, offline benchmark makes the trade-off visible instead of hiding the miss behind a single score.</p>
+  </div>
+  <p>The benchmark uses five fictional documents and seven hand-labeled queries: five with an expected source and two that the corpus cannot answer.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Measure</th><th>Exact baseline</th><th>Hybrid search</th></tr></thead>
+    <tbody>
+      <tr><td>Expected source ranked first (5 answerable queries)</td><td>3/5</td><td>5/5</td></tr>
+      <tr><td>Expected source in the first three results</td><td>3/5</td><td>5/5</td></tr>
+      <tr><td>Empty result on unanswerable queries (2 total)</td><td>2/2</td><td>1/2</td></tr>
+    </tbody>
+  </table></div>
+  <p>Hybrid search returned two related garden documents for the unanswerable query “Willow Garden admission price”; neither document contained a price. That is a real abstention weakness in this fixture, not an answer-generation result.</p>
+  <p class="meta">Scope: source retrieval on five synthetic documents only. The benchmark does not measure generated-answer correctness, citation accuracy, or generalization to larger corpora. <a href="https://github.com/Josh-Shultis/security-rag-demo/blob/main/docs/RETRIEVAL-BENCHMARK.md">Read the full method and results →</a> · <a href="https://github.com/Josh-Shultis/security-rag-demo/pull/2">Benchmark PR #2 →</a></p>
+</div></section>
+
 <section class="block alt" id="evidence-ledger"><div class="wrap split">
   <div>
-    <span class="idx">02 / PUBLIC</span>
+    <span class="idx">03 / PUBLIC</span>
     <h2>Evidence Ledger</h2>
     <p class="lede">Local evidence curation that never silently throws away important differences between files.</p>
     <ul class="prose">
@@ -97,7 +115,7 @@ python3 -m venv .venv
 </div></section>
 
 <section class="block"><div class="wrap">
-  <div class="sec-head"><div><span class="idx">03 / PRIVATE RESEARCH TOOLING</span><h2>What runs behind the reports</h2></div><p>Not published, because it operates on real evidence. Described here so the method is inspectable.</p></div>
+  <div class="sec-head"><div><span class="idx">04 / PRIVATE RESEARCH TOOLING</span><h2>What runs behind the reports</h2></div><p>Not published, because it operates on real evidence. Described here so the method is inspectable.</p></div>
   <div class="grid g3">
     <div class="card"><h3>Cipher evidence engine</h3><p>Read-only, source-referenced analysis: chronology, identifier partitions, missing stages, contradictions, controls, exact-value provenance. Time proximity never creates a causal edge.</p></div>
     <div class="card"><h3>Local research team</h3><p>Four role-separated passes (analyst, challenger, synthesizer, verifier) on a local inference backend, with checked outputs and bounded corrective retries.</p></div>
@@ -127,7 +145,7 @@ python3 -m venv .venv
         <li><a href="https://ask.shultislabs.com/" rel="noopener">Ask ShultisLabs (live agent)</a></li>
       </ul></div>
     </div>
-    <div class="fine"><span>© 2026 Josh Shultis · ShultisLabs</span><span>Static site · no trackers · no cookies</span></div>
+    <div class="fine"><span>© 2027 Josh Shultis · ShultisLabs</span><span>Static site · no trackers · no cookies</span></div>
   </div>
 </footer>
 <noscript><a class="ask-noscript" href="https://ask.shultislabs.com/" rel="noopener">Ask ShultisLabs ↗</a></noscript>
