@@ -4,7 +4,7 @@ import json
 SITE = "https://shultislabs.com"
 EMAIL = "research@shultislabs.com"
 GITHUB = "https://github.com/Josh-Shultis"
-LINKEDIN = "https://www.linkedin.com/in/josh-shultis-ab42703b5/"
+LINKEDIN = "https://www.linkedin.com/in/josh-shultis/"
 NAV = [("Work", "work/"), ("Résumés", "resume/"), ("Methodology", "methodology/"), ("Tools", "tools/"), ("About", "about/"), ("Contact", "contact/")]
 
 PERSON = {
