@@ -32,16 +32,16 @@ def diagram(mobile=False):
         label(28, 34, "LOCAL INFERENCE")
         box(28, 50, 270, "Raw evidence", "Frozen in read-only originals")
         arrow("M298 84 H338")
-        box(342, 50, 650, "Local X79 Linux workstation", "llama.cpp · AMD RX 580 + NVIDIA GTX 1070 Ti · Qwen3-Coder", True)
+        box(342, 50, 650, "X79 on-demand inference host", "llama.cpp · dual-GPU Vulkan · 16 GB combined VRAM", True)
         text(28, 145, "Sensitive evidence stays on the local machine. Raw captures never go to hosted models.")
 
         line(28, 166, 992, 166)
         label(28, 197, "ONE BRAIN KNOWLEDGE PIPELINE")
         nodes = [
-            (28, 204, "Bronze", "Hermes · raw ingest", False),
-            (278, 204, "Silver", "Agent-proposed notes", False),
-            (528, 204, "Human review", "Approve or reject", True),
-            (788, 204, "Gold", "Approved · read-only", True),
+            (28, 204, "Bronze", "Agent-owned inboxes", False),
+            (278, 204, "Silver", "Proposals · hashes · review", False),
+            (528, 204, "Owner decision", "Approve or reject", True),
+            (788, 204, "Gold", "Curated · controlled promotion", True),
         ]
         for x, bw, t, s, e in nodes:
             box(x, 213, bw, t, s, e)
@@ -49,14 +49,14 @@ def diagram(mobile=False):
         arrow("M482 247 H524")
         arrow("M732 247 H784")
         p.append('<path d="M630 281 V305" fill="none" stroke="#22f080" stroke-width="1.8"/>')
-        text(630, 326, "Every review decision → append-only audit log", anchor="middle")
+        text(630, 326, "Approved promotion → separate audit record", anchor="middle")
 
         line(28, 346, 992, 346)
         label(28, 377, "RETRIEVAL AND RESEARCH WORKFLOW")
-        box(28, 410, 220, "Security RAG", "Local research-note search")
-        box(278, 410, 220, "Research skills", "Evidence, review, reporting")
-        box(528, 410, 204, "Separate agents", "Review and provenance")
-        box(788, 410, 204, "Human reviewer", "Final decision", True)
+        box(28, 410, 220, "Security RAG", "Case-scoped read-only search")
+        box(278, 410, 220, "Research skills", "Versioned · hash-checked")
+        box(528, 410, 204, "Separate roles", "Research · challenge · review")
+        box(788, 410, 204, "Human reviewer", "Final disclosure decision", True)
         arrow("M498 444 H524")
         arrow("M732 444 H784")
         text(28, 516, "The lab is private. Public parts: security-rag-demo and evidence-ledger.")
@@ -80,7 +80,7 @@ def diagram(mobile=False):
         y += 16
         stack([
             ("Raw evidence", "Frozen in read-only originals", False),
-            ("Local X79 Linux workstation", "RX 580 + GTX 1070 Ti", True),
+            ("X79 on-demand inference host", "Dual-GPU Vulkan · 16 GB VRAM", True),
         ])
         y += 26
         text(170, y, "Raw captures stay local.", anchor="middle")
@@ -90,24 +90,24 @@ def diagram(mobile=False):
         label(20, y, "ONE BRAIN KNOWLEDGE PIPELINE")
         y += 16
         stack([
-            ("Bronze", "Hermes · raw ingest", False),
-            ("Silver", "Agent-proposed notes", False),
-            ("Human review", "Approve or reject", True),
-            ("Gold", "Approved · read-only", True),
+            ("Bronze", "Agent-owned inboxes", False),
+            ("Silver", "Proposals · hashes · review", False),
+            ("Owner decision", "Approve or reject", True),
+            ("Gold", "Curated · controlled promotion", True),
         ])
         y += 26
-        text(170, y, "Every decision → audit log", anchor="middle")
+        text(170, y, "Approved promotion → audit record", anchor="middle")
         y += 20
         line(20, y, 320, y)
         y += 32
         label(20, y, "RETRIEVAL AND RESEARCH WORKFLOW")
         y += 16
-        stack([("Security RAG", "Local research-note search", False)])
+        stack([("Security RAG", "Case-scoped read-only search", False)])
         y += 20
         stack([
-            ("Research skills", "Evidence, review, reporting", False),
-            ("Separate agents", "Review and provenance", False),
-            ("Human reviewer", "Final decision", True),
+            ("Research skills", "Versioned · hash-checked", False),
+            ("Separate roles", "Research · challenge · review", False),
+            ("Human reviewer", "Final disclosure decision", True),
         ])
         y += 30
         text(170, y, "The lab is private.", anchor="middle")
@@ -116,7 +116,7 @@ def diagram(mobile=False):
     bg = f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="14" fill="#070d14" stroke="#16302a"/>'
     return f'''<svg class="lab-diagram lab-diagram-{suffix}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-labelledby="lab-title-{suffix} lab-desc-{suffix}" font-family="ui-sans-serif,system-ui,sans-serif">
 <title id="lab-title-{suffix}">Research lab architecture</title>
-<desc id="lab-desc-{suffix}">Raw evidence is kept in read-only originals and analysed on a local workstation with two graphics cards. In the separate knowledge pipeline, Hermes ingests material into Bronze, agents propose notes in Silver, and a person approves or rejects notes before they can reach Gold. Review decisions go to an audit log. Separate research agents use written research workflows, and a person makes the final decision. Security retrieval runs locally.</desc>
+<desc id="lab-desc-{suffix}">Raw evidence remains frozen in restricted read-only originals. An on-demand dual-GPU workstation supports local inference. In the separate knowledge pipeline, new material is staged in agent-owned inboxes, proposals enter Silver with source and content hashes, and only an explicitly approved, hash-checked promotion can update Gold. Successful promotions create separate audit records. Case-scoped evidence search is read-only, research workflows are versioned, and a human owns the final disclosure decision.</desc>
 <defs><marker id="{mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#22f080"/></marker></defs>
 {bg}
 {''.join(p)}
@@ -146,21 +146,21 @@ RESEARCH_LAB = """
     <p>I analyse sensitive evidence on my own machine. Raw captures never go to hosted models, and the original raw evidence stays frozen in read-only folders.</p>
   </div>
   <div class="prose">
-    <p>The workstation is an X79 Linux machine I built myself. It has two 8 GB GPUs, an AMD RX 580 and an NVIDIA GTX 1070 Ti. I run llama.cpp over Vulkan and split the model across both cards.</p>
-    <p>The main model is Qwen3-Coder-30B-A3B at Q4, with partial GPU offload and a 64k context. A separate model router runs on the CPU, and whisper and piper handle speech locally.</p>
+    <p>The X79 Linux host is configured for on-demand local inference. It has 32 GB of system memory and 16 GB of combined GPU memory across two cards, using llama.cpp with Vulkan for model execution.</p>
+    <p>The active model, context window and GPU offload profile are selected per task and verified at run time. I avoid presenting a previously loaded model or a historical context setting as a permanently available service.</p>
   </div>
 </div></section>
 
 <section class="block" aria-labelledby="one-brain"><div class="wrap">
   <span class="idx">KNOWLEDGE PIPELINE</span>
   <h2 id="one-brain">One Brain</h2>
-  <p class="lab-intro">One Brain is an Obsidian vault that I use as a wiki for language models. An agent, Hermes, feeds it through three tiers, and ingest runs on a 15-minute schedule.</p>
+  <p class="lab-intro">One Brain is an Obsidian-based working knowledge system, separate from Security RAG's raw evidence and provenance store. Contributions arrive in identity-scoped inboxes; agent proposals wait in Silver until an owner makes an explicit decision. The legacy direct-to-Gold auto-ingest path is disabled.</p>
   <ol class="grid g3 lab-tiers">
-    <li class="card"><div class="meta">BRONZE</div><h3>Raw ingest</h3><p>Incoming material enters the pipeline here.</p></li>
-    <li class="card"><div class="meta">SILVER</div><h3>Proposed notes</h3><p>Notes proposed by the agent wait here for review.</p></li>
-    <li class="card"><div class="meta">GOLD</div><h3>Approved notes</h3><p>The Gold folder is read-only to normal users.</p></li>
+    <li class="card"><div class="meta">BRONZE</div><h3>Agent-owned inboxes</h3><p>New atomic contributions are staged separately from the canonical wiki.</p></li>
+    <li class="card"><div class="meta">SILVER</div><h3>Proposals and review</h3><p>Proposals bind source and content hashes and wait for an explicit owner decision.</p></li>
+    <li class="card"><div class="meta">GOLD</div><h3>Curated knowledge</h3><p>Only approved proposals can be applied through the controlled promoter.</p></li>
   </ol>
-  <div class="callout lab-gate"><p>Nothing reaches Gold without a human approve-or-reject decision through a review script. Every decision is written to an append-only audit log.</p></div>
+  <div class="callout lab-gate"><p>No agent writes Gold directly or approves its own proposal. The owner-controlled promoter rechecks the source, target path and content hashes before applying an explicitly approved change; a successful promotion writes a separate audit entry.</p></div>
 </div></section>
 
 <section class="block alt" aria-labelledby="retrieval"><div class="wrap split">
@@ -169,14 +169,15 @@ RESEARCH_LAB = """
     <h2 id="retrieval">Security RAG</h2>
   </div>
   <div class="prose">
-    <p>I search my research notes with local retrieval. Embeddings come from nomic-embed-text, and the index is a Qdrant instance running on localhost. The public <a href="https://github.com/Josh-Shultis/security-rag-demo">security-rag-demo</a> repository is tested in CI on Windows and Ubuntu.</p>
+    <p>Approved knowledge search and case-scoped Security RAG are separate systems. QMD indexes approved wiki content and a separate skill registry; Security RAG exposes read-only retrieval scoped to the selected case. Raw HAR, Burp, Caido and Takeout material, cookies and tokens remain in restricted evidence storage and are not copied into the wiki or skill registry.</p>
+    <p>The public <a href="https://github.com/Josh-Shultis/security-rag-demo">security-rag-demo</a> repository is a synthetic, CI-tested demonstration. Its benchmark measures source retrieval and abstention on a small fixture, not generated-answer correctness or production-corpus performance.</p>
   </div>
 </div></section>
 
 <section class="block" aria-labelledby="skills"><div class="wrap">
   <span class="idx">RESEARCH WORKFLOWS</span>
   <h2 id="skills">Reusable research skills</h2>
-  <p class="lab-intro">I've written about 20 agent workflows that I reuse across investigations.</p>
+  <p class="lab-intro">Reusable research workflows are versioned separately from evidence. A local skill-router prototype discovers candidates, requires explicit selection, verifies selected skill-file hashes, and checks required tools against the current client's live tool list.</p>
   <div class="grid g3">
     <div class="card"><h3>Collect and examine evidence</h3>
       <ul class="prose">
@@ -207,7 +208,7 @@ RESEARCH_LAB = """
     <h2 id="agents">Separate roles, human decision</h2>
   </div>
   <div class="prose">
-    <p>I use separate agents for coordination, strict review, evidence recovery, and provenance. A human makes the final call.</p>
+    <p>The orchestration prototype separates bounded research, evidence review, independent challenge, synthesis and report-drafting stages. Evidence-derived work is kept on the local inference path; model output is treated as a proposal, not proof. A human owns the final disclosure decision and every external submission.</p>
   </div>
 </div></section>
 
