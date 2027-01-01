@@ -33,15 +33,15 @@ def diagram(mobile=False):
         box(28, 50, 270, "Raw evidence", "Frozen in read-only originals")
         arrow("M298 84 H338")
         box(342, 50, 650, "Local X79 Linux workstation", "llama.cpp · AMD RX 580 + NVIDIA GTX 1070 Ti · Qwen3-Coder", True)
-        text(28, 145, "Sensitive evidence stays on the local machine. Raw captures never go to hosted models.")
+        text(28, 145, "Raw evidence is analysed locally.")
 
         line(28, 166, 992, 166)
         label(28, 197, "ONE BRAIN KNOWLEDGE PIPELINE")
         nodes = [
             (28, 204, "Bronze", "Hermes · raw ingest", False),
             (278, 204, "Silver", "Agent-proposed notes", False),
-            (528, 204, "Human review", "Approve or reject", True),
-            (788, 204, "Gold", "Approved · read-only", True),
+            (528, 204, "Human approval", "For agent-proposed notes", True),
+            (788, 204, "Gold", "Shared project context", True),
         ]
         for x, bw, t, s, e in nodes:
             box(x, 213, bw, t, s, e)
@@ -49,11 +49,11 @@ def diagram(mobile=False):
         arrow("M482 247 H524")
         arrow("M732 247 H784")
         p.append('<path d="M630 281 V305" fill="none" stroke="#22f080" stroke-width="1.8"/>')
-        text(630, 326, "Every review decision → append-only audit log", anchor="middle")
+        text(630, 326, "Every review decision is logged and committed to Git", anchor="middle")
 
         line(28, 346, 992, 346)
         label(28, 377, "RETRIEVAL AND RESEARCH WORKFLOW")
-        box(28, 410, 220, "Security RAG", "Local research-note search")
+        box(28, 410, 220, "Security RAG", "Evidence + notes, locally")
         box(278, 410, 220, "Research skills", "Evidence, review, reporting")
         box(528, 410, 204, "Separate agents", "Review and provenance")
         box(788, 410, 204, "Human reviewer", "Final decision", True)
@@ -83,7 +83,7 @@ def diagram(mobile=False):
             ("Local X79 Linux workstation", "RX 580 + GTX 1070 Ti", True),
         ])
         y += 26
-        text(170, y, "Raw captures stay local.", anchor="middle")
+        text(170, y, "Raw evidence is analysed locally.", anchor="middle")
         y += 20
         line(20, y, 320, y)
         y += 32
@@ -92,17 +92,17 @@ def diagram(mobile=False):
         stack([
             ("Bronze", "Hermes · raw ingest", False),
             ("Silver", "Agent-proposed notes", False),
-            ("Human review", "Approve or reject", True),
-            ("Gold", "Approved · read-only", True),
+            ("Human approval", "For agent-proposed notes", True),
+            ("Gold", "Shared project context", True),
         ])
         y += 26
-        text(170, y, "Every decision → audit log", anchor="middle")
+        text(170, y, "Decisions logged and committed to Git", anchor="middle")
         y += 20
         line(20, y, 320, y)
         y += 32
         label(20, y, "RETRIEVAL AND RESEARCH WORKFLOW")
         y += 16
-        stack([("Security RAG", "Local research-note search", False)])
+        stack([("Security RAG", "Evidence + notes, locally", False)])
         y += 20
         stack([
             ("Research skills", "Evidence, review, reporting", False),
@@ -116,7 +116,7 @@ def diagram(mobile=False):
     bg = f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="14" fill="#070d14" stroke="#16302a"/>'
     return f'''<svg class="lab-diagram lab-diagram-{suffix}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-labelledby="lab-title-{suffix} lab-desc-{suffix}" font-family="ui-sans-serif,system-ui,sans-serif">
 <title id="lab-title-{suffix}">Research lab architecture</title>
-<desc id="lab-desc-{suffix}">Raw evidence is kept in read-only originals and analysed on a local workstation with two graphics cards. In the separate knowledge pipeline, Hermes ingests material into Bronze, agents propose notes in Silver, and a person approves or rejects notes before they can reach Gold. Review decisions go to an audit log. Separate research agents use written research workflows, and a person makes the final decision. Security retrieval runs locally.</desc>
+<desc id="lab-desc-{suffix}">Raw evidence is analysed locally on a workstation with two graphics cards, and the originals are kept in read-only folders. In the separate knowledge pipeline, Hermes ingests material into Bronze, agents propose notes in Silver, and human approval is required before agent-proposed notes become shared project context in Gold. Every review decision is logged and committed to Git. Separate research agents use written research workflows, and a person makes the final decision. Security RAG provides local RAG over evidence and notes.</desc>
 <defs><marker id="{mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#22f080"/></marker></defs>
 {bg}
 {''.join(p)}
@@ -142,8 +142,8 @@ RESEARCH_LAB = """
 <section class="block alt" aria-labelledby="local-inference"><div class="wrap split">
   <div>
     <span class="idx">LOCAL INFERENCE</span>
-    <h2 id="local-inference">Keeping sensitive evidence local</h2>
-    <p>I analyse sensitive evidence on my own machine. Raw captures never go to hosted models, and the original raw evidence stays frozen in read-only folders.</p>
+    <h2 id="local-inference">Analysing evidence locally</h2>
+    <p>Raw evidence is analysed locally on my own machine, and the original raw evidence stays frozen in read-only folders.</p>
   </div>
   <div class="prose">
     <p>The workstation is an X79 Linux machine I built myself. It has two 8 GB GPUs, an AMD RX 580 and an NVIDIA GTX 1070 Ti. I run llama.cpp over Vulkan and split the model across both cards.</p>
@@ -158,9 +158,9 @@ RESEARCH_LAB = """
   <ol class="grid g3 lab-tiers">
     <li class="card"><div class="meta">BRONZE</div><h3>Raw ingest</h3><p>Incoming material enters the pipeline here.</p></li>
     <li class="card"><div class="meta">SILVER</div><h3>Proposed notes</h3><p>Notes proposed by the agent wait here for review.</p></li>
-    <li class="card"><div class="meta">GOLD</div><h3>Approved notes</h3><p>The Gold folder is read-only to normal users.</p></li>
+    <li class="card"><div class="meta">GOLD</div><h3>Shared project context</h3><p>The Gold folder is read-only to normal users.</p></li>
   </ol>
-  <div class="callout lab-gate"><p>Nothing reaches Gold without a human approve-or-reject decision through a review script. Every decision is written to an append-only audit log.</p></div>
+  <div class="callout lab-gate"><p>I use a review script for human approval before agent-proposed notes become shared project context. Every review decision is logged and committed to Git.</p></div>
 </div></section>
 
 <section class="block alt" aria-labelledby="retrieval"><div class="wrap split">
@@ -169,14 +169,14 @@ RESEARCH_LAB = """
     <h2 id="retrieval">Security RAG</h2>
   </div>
   <div class="prose">
-    <p>I search my research notes with local retrieval. Embeddings come from nomic-embed-text, and the index is a Qdrant instance running on localhost. The public <a href="https://github.com/Josh-Shultis/security-rag-demo">security-rag-demo</a> repository is tested in CI on Windows and Ubuntu.</p>
+    <p>Security RAG is local RAG over evidence and notes. The public <a href="https://github.com/Josh-Shultis/security-rag-demo">security-rag-demo</a> repository is tested in CI on Windows and Ubuntu.</p>
   </div>
 </div></section>
 
 <section class="block" aria-labelledby="skills"><div class="wrap">
   <span class="idx">RESEARCH WORKFLOWS</span>
   <h2 id="skills">Reusable research skills</h2>
-  <p class="lab-intro">I've written about 20 agent workflows that I reuse across investigations.</p>
+  <p class="lab-intro">I've written 16 reusable agent workflow playbooks for my investigations.</p>
   <div class="grid g3">
     <div class="card"><h3>Collect and examine evidence</h3>
       <ul class="prose">

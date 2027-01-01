@@ -66,9 +66,9 @@ METHOD = """
 </div></section>
 
 <section class="block alt"><div class="wrap">
-  <div class="sec-head"><div><span class="idx">05 / LOCAL-FIRST</span><h2>Raw evidence never goes to a cloud model.</h2></div><p>Captures contain tokens, cookies and personal data. The architecture is built around that fact.</p></div>
+  <div class="sec-head"><div><span class="idx">05 / LOCAL-FIRST</span><h2>Raw evidence is analysed locally.</h2></div><p>Captures contain tokens, cookies and personal data. The architecture is built around that fact.</p></div>
   <div class="grid g3">
-    <div class="card"><h3>Local inference</h3><p>Ollama with local embeddings (nomic-embed-text) and a localhost Qdrant index. Raw Burp, HAR and Takeout material stays on the workstation.</p></div>
+    <div class="card"><h3>Local inference</h3><p>Ollama for local inference, and Security RAG for local RAG over evidence and notes. Raw Burp, HAR and Takeout material stays on the workstation.</p></div>
     <div class="card"><h3>Decontamination boundary</h3><p>Raw → decontaminated → cloud-safe. Only material that has passed the boundary can be used with hosted models.</p></div>
     <div class="card"><h3>Cross-family judging</h3><p>Analyst, challenger, synthesizer and verifier roles; a different model family checks the work. AI never approves a finding.</p></div>
     <div class="card"><h3>Playbook memory</h3><p>Lessons change prompts and recorded methods, not model weights. Method scores don't establish research truth.</p></div>
@@ -192,7 +192,7 @@ ABOUT = """
     </div>
     <div class="card">
       <h3>Toolkit</h3>
-      <ul class="tag-list"><li>Burp Suite</li><li>Caido</li><li>HAR analysis</li><li>Python</li><li>PowerShell</li><li>TypeScript</li><li>Node.js compatibility</li><li>Linux &amp; Windows</li><li>Git</li><li>Ollama</li><li>llama.cpp</li><li>Qdrant</li><li>Network captures</li><li>Google Takeout forensics</li></ul>
+      <ul class="tag-list"><li>Burp Suite</li><li>Caido</li><li>HAR analysis</li><li>Python</li><li>PowerShell</li><li>TypeScript</li><li>Node.js compatibility</li><li>Linux &amp; Windows</li><li>Git</li><li>Ollama</li><li>llama.cpp</li><li>Network captures</li><li>Google Takeout forensics</li></ul>
     </div>
     <div class="card">
       <h3>Résumé</h3>
