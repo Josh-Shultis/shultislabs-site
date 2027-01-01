@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Josh Shultis — Survey-Grade Evidence for AI Security · ShultisLabs</title>
+<title>Josh Shultis — AI & Application Security Research · ShultisLabs</title>
 <meta name="description" content="Independent AI/LLM and application-security researcher in Edmonton, Canada. I prove what AI agents actually did, with traces, native state and matched controls.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://shultislabs.com/">
@@ -11,15 +11,15 @@
 <meta name="author" content="Josh Shultis">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ShultisLabs">
-<meta property="og:title" content="Josh Shultis — Survey-Grade Evidence for AI Security · ShultisLabs">
+<meta property="og:title" content="Josh Shultis — AI & Application Security Research · ShultisLabs">
 <meta property="og:description" content="Independent AI/LLM and application-security researcher in Edmonton, Canada. I prove what AI agents actually did, with traces, native state and matched controls.">
 <meta property="og:url" content="https://shultislabs.com/">
 <meta property="og:image" content="https://shultislabs.com/assets/img/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ShultisLabs owl logo — survey-grade security evidence for AI agents">
+<meta property="og:image:alt" content="ShultisLabs owl logo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Josh Shultis — Survey-Grade Evidence for AI Security · ShultisLabs">
+<meta name="twitter:title" content="Josh Shultis — AI & Application Security Research · ShultisLabs">
 <meta name="twitter:description" content="Independent AI/LLM and application-security researcher in Edmonton, Canada. I prove what AI agents actually did, with traces, native state and matched controls.">
 <meta name="twitter:image" content="https://shultislabs.com/assets/img/og-card.jpg">
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -48,10 +48,9 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Independent AI security researcher · Edmonton, Canada</div>
-      <h1>Survey-grade evidence for <span class="hl">AI security.</span></h1>
-      <p class="lede">I prove what AI agents <strong>actually did</strong>. I test how assistants handle untrusted content, connected tools and other people's data, and I report only what HTTP traces, native app state and matched controls can prove.</p>
-      <p class="lede">Fifteen years as a land surveyor taught me that a measurement nobody else can retrace isn't a measurement.</p>
+      <div class="eyebrow">Independent AI &amp; application security researcher · Edmonton, Canada</div>
+      <h1>Proof of what <span class="hl">AI agents actually do.</span></h1>
+      <p class="lede">I investigate how AI assistants process untrusted content, invoke connected tools and act with a user's permissions. I trace the chain from source and request through tool execution to native application state, using controlled tests and independent evidence.</p>
       <div class="btns">
         <a class="btn primary" href="./work/mcp-filesystem-effective-roots/">Read the MCP case study →</a>
         <a class="btn" href="./methodology/">See my evidence standard</a>
@@ -106,41 +105,18 @@
   </div>
 </section>
 
-<section class="block alt">
-  <div class="wrap split">
-    <div>
-      <span class="idx">02 / WHY SURVEYING</span>
-      <h2>A survey that doesn't close doesn't get signed.</h2>
-      <p class="lede">Surveyors work from control points, take redundant measurements, keep field notes that hold up in court, and hand in plans another professional can retrace years later. That's the discipline AI-agent security reporting is missing.</p>
-      <a class="more" href="./about/">Read the story →</a>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Surveying practice</th><th>Security equivalent</th></tr></thead>
-        <tbody>
-          <tr><td>A traverse must close within tolerance</td><td>Every claim chain closes: source → retrieval → plan → execution → persistence</td></tr>
-          <tr><td>Control points &amp; redundant measurements</td><td>Matched controls, fresh canaries, two-account setups</td></tr>
-          <tr><td>Field notes as legal evidence</td><td>Hashed originals, timestamps, preserved failed tests</td></tr>
-          <tr><td>Plans stamped only after independent check</td><td>Challenger and verifier passes; a human decides</td></tr>
-          <tr><td>Retraceable by another surveyor</td><td>Reproducible by a triager without guessing</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
 <section class="block">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="idx">03 / SELECTED WORK</span><h2>Real results first. Method demos second.</h2></div>
+      <div><span class="idx">02 / SELECTED WORK</span><h2>Real results first. Method demos second.</h2></div>
       <a class="more" href="./work/">All work →</a>
     </div>
     <div class="grid g3">
       <article class="card feature link">
         <div class="meta">CASE STUDY 01 · OPEN SOURCE · 2026</div>
         <h3><a href="./work/mcp-filesystem-effective-roots/">MCP filesystem: making the effective allowlist visible</a></h3>
-        <p>An operator-visibility gap in the official MCP filesystem server, reported, retested, fixed by the maintainer in PR #5390 and credited in v2.3.0.</p>
-        <span class="badge b-ver">Fixed · Credited</span>
+        <p>An operator-visibility gap in the official MCP filesystem server, reported in issue #4912, fixed by maintainer Cliff Hall in PR #5390, and credited in v2.3.0.</p>
+        <span class="badge b-ver">Logging report credited</span>
       </article>
       <article class="card link">
         <div class="meta">TOOL · PUBLIC · PYTHON</div>
@@ -154,6 +130,12 @@
         <p>Curates report evidence by exact bytes, never by filename, and stops for manual review instead of inventing a choice.</p>
         <span class="badge b-syn">Synthetic data</span>
       </article>
+      <article class="card link">
+        <div class="meta">DEPLOYED PROJECT · TYPESCRIPT · CLOUDFLARE</div>
+        <h3><a href="https://ask.shultislabs.com/">Ask ShultisLabs research agent</a></h3>
+        <p>A live, citation-grounded assistant over a controlled public corpus, with deterministic retrieval, layered prompt-injection protections, a restricted write path and web-security controls.</p>
+        <span class="badge b-syn">Public corpus</span>
+      </article>
     </div>
   </div>
 </section>
@@ -161,7 +143,7 @@
 <section class="block alt">
   <div class="wrap split">
     <div>
-      <span class="idx">04 / THE QUESTION</span>
+      <span class="idx">03 / THE QUESTION</span>
       <h2>Did the agent act, or just say it did?</h2>
       <p class="lede">A model response is the start of a question, not the answer. Retrieval, planning, execution and persistence each need their own evidence, and every claim in a report carries its status.</p>
       <a class="btn" href="./methodology/">The evidence standard →</a>
@@ -192,7 +174,7 @@
     <div class="cols">
       <div>
         <img class="foot-logo" src="./assets/img/logo-full-800.webp" width="200" height="113" alt="ShultisLabs.com — Cyber Security Research" loading="lazy">
-        <p>Survey-grade evidence for AI/LLM and application security. Independent research by Josh Shultis, Edmonton, Alberta, Canada.</p>
+        <p>Evidence-backed AI and application security research. Independent research by Josh Shultis, Edmonton, Alberta, Canada.</p>
       </div>
       <div><h4>Site</h4><ul><li><a href="./work/">Work</a></li><li><a href="./methodology/">Methodology</a></li><li><a href="./tools/">Tools</a></li><li><a href="./about/">About</a></li><li><a href="./contact/">Contact</a></li></ul></div>
       <div><h4>Trust</h4><ul>

@@ -69,8 +69,7 @@ HOME = """
       <article class="card feature link">
         <div class="meta">CASE STUDY 01 · OPEN SOURCE · 2026</div>
         <h3><a href="{r}work/mcp-filesystem-effective-roots/">MCP filesystem: making the effective allowlist visible</a></h3>
-        <p>An operator-visibility gap in the official MCP filesystem server, reported, retested, fixed by the maintainer in PR #5390 and credited in v2.3.0.</p>
-        <p>Separately, I documented Windows filesystem access-boundary behavior before upstream read hardening. The release credit above is for the logging report.</p>
+        <p>An operator-visibility gap in the official MCP filesystem server, reported in issue #4912, fixed by maintainer Cliff Hall in PR #5390, and credited in v2.3.0.</p>
         <span class="badge b-ver">Logging report credited</span>
       </article>
       <article class="card link">
