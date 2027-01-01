@@ -66,7 +66,7 @@ METHOD = """
 </div></section>
 
 <section class="block alt"><div class="wrap">
-  <div class="sec-head"><div><span class="idx">05 / LOCAL-FIRST</span><h2>Raw evidence stays local by policy.</h2></div><p>Captures contain tokens, cookies and personal data. The architecture is built around that fact.</p></div>
+  <div class="sec-head"><div><span class="idx">05 / LOCAL-FIRST</span><h2>By policy, raw evidence stays on local machines and is not sent to hosted models.</h2></div><p>Captures contain tokens, cookies and personal data. The architecture is built around that fact.</p></div>
   <div class="grid g3">
     <div class="card"><h3>Local inference and retrieval</h3><p>I use Ollama for local inference and Security RAG for local retrieval (BM25 keyword search over SQLite, with bge-small-en-v1.5 as an optional local dense model). By policy, raw captures (HAR, Burp, Takeout) stay on local machines and are not sent to hosted models.</p></div>
     <div class="card"><h3>Decontamination boundary</h3><p>Raw → decontaminated → cloud-safe. Only material that has passed the boundary can be used with hosted models.</p></div>
