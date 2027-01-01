@@ -1,7 +1,9 @@
-// ShultisLabs portfolio — Workers Static Assets (Step 1 preview).
+// ShultisLabs production portfolio — Cloudflare Workers Static Assets.
 // No Worker script: Cloudflare serves ./public directly.
-// No routes / custom domains here on purpose: a deploy only creates
-// https://shultislabs-site.<account>.workers.dev and never touches shultislabs.com DNS.
+// Production custom domain shultislabs.com is already attached to this Worker
+// in Cloudflare. Keep that binding when deploying; do not migrate to Pages
+// or assume a deploy only updates the workers.dev preview hostname.
+// The www -> apex redirect and legacy-path redirects are defined in public/_redirects.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "shultislabs-site",
