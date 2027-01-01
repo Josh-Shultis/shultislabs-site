@@ -143,14 +143,14 @@ python3 -m venv .venv
 ABOUT = """
 <section class="page-hero"><div class="wrap">
   <div class="eyebrow">About · Josh Shultis</div>
-  <h1>From control points to trust boundaries.</h1>
+  <h1>Evidence-first AI &amp; application security.</h1>
   <p class="lede">Independent AI/LLM and application-security researcher in Edmonton, Alberta, Canada.</p>
 </div></section>
 
 <section class="block"><div class="wrap split">
   <div class="prose">
-    <p>I spent more than 15 years as a land surveyor, where every measurement has to close, every control point has to be checked twice, and every plan has to be retraceable by someone who wasn't there. Survey records end up in court and in land titles; they have to hold up.</p>
-    <p>I now apply that discipline to AI security. I test what happens when assistants like Gemini, Copilot, ChatGPT and Claude read untrusted content while holding a user's authority, and I build the tooling that turns messy traffic captures into evidence a triager can verify in minutes.</p>
+    <p>I test what happens when assistants like Gemini, Copilot, ChatGPT and Claude read untrusted content while holding a user's authority, and I build the tooling that turns messy traffic captures into evidence a triager can verify in minutes.</p>
+    <p>Before security research, I spent 15+ years in land surveying — background that carried over into an insistence on checkable measurements and clear records.</p>
     <p>My core question: when an AI system reads untrusted material, where does that content start influencing decisions made with a user's authority? Answering it honestly means separating what was retrieved, what was planned, what was executed and what persisted, and saying clearly what the evidence doesn't show.</p>
     <h2>How I use AI</h2>
     <p>AI helps with bounded analysis, code and independent challenge. It doesn't approve findings. Original evidence and human review decide what can be claimed.</p>

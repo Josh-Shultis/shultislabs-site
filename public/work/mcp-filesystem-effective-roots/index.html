@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://shultislabs.com/assets/img/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ShultisLabs owl logo — survey-grade security evidence for AI agents">
+<meta property="og:image:alt" content="ShultisLabs owl logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Case study: MCP filesystem effective allowlist — Josh Shultis · ShultisLabs">
 <meta name="twitter:description" content="How an operator-visibility gap in the official MCP filesystem server went from issue #4912 to PR #5390 to a credit in the v2.3.0 release notes.">
@@ -28,7 +28,7 @@
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Josh Shultis", "url": "https://shultislabs.com/", "image": "https://shultislabs.com/assets/img/og-card.jpg", "jobTitle": "Independent AI/LLM & Application Security Researcher", "email": "mailto:research@shultislabs.com", "worksFor": {"@type": "Organization", "name": "ShultisLabs", "url": "https://shultislabs.com/"}, "address": {"@type": "PostalAddress", "addressLocality": "Edmonton", "addressRegion": "AB", "addressCountry": "CA"}, "knowsAbout": ["AI security", "LLM security", "Indirect prompt injection", "Agent tool authorization", "Application security", "HTTP/API analysis", "Security evidence preservation", "Land surveying"], "sameAs": ["https://github.com/Josh-Shultis", "https://www.linkedin.com/in/josh-shultis-ab42703b5/"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Josh Shultis", "url": "https://shultislabs.com/", "image": "https://shultislabs.com/assets/img/og-card.jpg", "jobTitle": "Independent AI/LLM & Application Security Researcher", "email": "mailto:research@shultislabs.com", "worksFor": {"@type": "Organization", "name": "ShultisLabs", "url": "https://shultislabs.com/"}, "address": {"@type": "PostalAddress", "addressLocality": "Edmonton", "addressRegion": "AB", "addressCountry": "CA"}, "knowsAbout": ["AI security", "LLM security", "Indirect prompt injection", "Agent tool authorization", "Application security", "HTTP/API analysis", "Security evidence preservation"], "sameAs": ["https://github.com/Josh-Shultis", "https://www.linkedin.com/in/josh-shultis-ab42703b5/"]}</script>
 <script src="../../assets/js/site.js" defer></script>
 </head>
 <body>
@@ -58,7 +58,7 @@
         <dt>Question</dt><dd>After client-provided MCP Roots change the filesystem server's allowlist, can an operator tell which directories are actually allowed, and why?</dd>
         <dt>Result</dt><dd>No. The server logged a count of valid roots, not the effective list or its source. Access control itself <strong>worked correctly</strong> and failed closed.</dd>
         <dt>Status</dt><dd><span class="badge b-ver">Fixed</span> <span class="badge b-ver">Credited in v2.3.0</span></dd>
-        <dt>My role</dt><dd>Reporter: found and documented the gap, ran access-control tests, retested on the newer package. The fix was authored by the project maintainer.</dd>
+        <dt>My role</dt><dd>Reporter: found and documented the logging gap, ran access-control tests, and retested on the newer package. Maintainer Cliff Hall authored the fix in PR #5390.</dd>
         <dt>Report → fix</dt><dd>30 days to merge (2026-09-29 → 2026-10-29 UTC); released 2026-11-04 UTC.</dd>
       </dl>
     </div>
@@ -137,7 +137,7 @@ Effective allowed directories: none. The client's Roots name no valid directory,
     <div class="cols">
       <div>
         <img class="foot-logo" src="../../assets/img/logo-full-800.webp" width="200" height="113" alt="ShultisLabs.com — Cyber Security Research" loading="lazy">
-        <p>Survey-grade evidence for AI/LLM and application security. Independent research by Josh Shultis, Edmonton, Alberta, Canada.</p>
+        <p>Evidence-backed AI and application security research. Independent research by Josh Shultis, Edmonton, Alberta, Canada.</p>
       </div>
       <div><h4>Site</h4><ul><li><a href="../../work/">Work</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></div>
       <div><h4>Trust</h4><ul>

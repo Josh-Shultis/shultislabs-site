@@ -22,7 +22,7 @@ PAGES = [
      "A synthetic, interactive 8-stage evidence ledger showing why an agent's 'review completed' message and a nearby success record do not establish an unauthorized action.", CASE_AUTH, "0.8"),
     ("methodology/", "Methodology", "The ShultisLabs evidence standard: VERIFIED, CORROBORATED, INFERENCE, MISSING and CONTRADICTED claim statuses, triage-hardening rules and local-first evidence handling.", METHOD, "0.8"),
     ("tools/", "Tools", "Security RAG demo and Evidence Ledger: public, CI-tested, local-first tools for reviewable security investigations.", TOOLS, "0.8"),
-    ("about/", "About", "Josh Shultis: 15+ years in land surveying, now an independent AI/LLM and application-security researcher in Edmonton, Alberta.", ABOUT, "0.7"),
+    ("about/", "About", "Josh Shultis — independent AI/LLM and application-security researcher in Edmonton, Alberta.", ABOUT, "0.7"),
     ("contact/", "Contact", "Hire Josh Shultis for security research or AppSec roles, contract AI red-teaming, or disclosure coordination. research@shultislabs.com", CONTACT, "0.7"),
     ("disclosure/", "Responsible disclosure", "ShultisLabs testing scope, coordinated disclosure practice and how to report a security issue in this site.", DISCLOSURE, "0.4"),
     ("notes/rendering-vs-instruction/", "Rendering is not instruction-following",
