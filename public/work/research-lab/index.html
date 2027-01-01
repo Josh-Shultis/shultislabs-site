@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-CA" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research lab — Josh Shultis · ShultisLabs</title>
+<meta name="description" content="How I use local inference, a human-reviewed knowledge pipeline, local retrieval and reusable research workflows to analyse sensitive evidence.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://shultislabs.com/work/research-lab/">
+<meta name="theme-color" content="#04070c">
+<meta name="author" content="Josh Shultis">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShultisLabs">
+<meta property="og:title" content="Research lab — Josh Shultis · ShultisLabs">
+<meta property="og:description" content="How I use local inference, a human-reviewed knowledge pipeline, local retrieval and reusable research workflows to analyse sensitive evidence.">
+<meta property="og:url" content="https://shultislabs.com/work/research-lab/">
+<meta property="og:image" content="https://shultislabs.com/assets/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ShultisLabs owl logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Research lab — Josh Shultis · ShultisLabs">
+<meta name="twitter:description" content="How I use local inference, a human-reviewed knowledge pipeline, local retrieval and reusable research workflows to analyse sensitive evidence.">
+<meta name="twitter:image" content="https://shultislabs.com/assets/img/og-card.jpg">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/research-lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Josh Shultis", "url": "https://shultislabs.com/", "image": "https://shultislabs.com/assets/img/og-card.jpg", "jobTitle": "Independent AI/LLM & Application Security Researcher", "email": "mailto:research@shultislabs.com", "worksFor": {"@type": "Organization", "name": "ShultisLabs", "url": "https://shultislabs.com/"}, "address": {"@type": "PostalAddress", "addressLocality": "Edmonton", "addressRegion": "AB", "addressCountry": "CA"}, "knowsAbout": ["AI security", "LLM security", "Indirect prompt injection", "Agent tool authorization", "Application security", "HTTP/API analysis", "Security evidence preservation"], "sameAs": ["https://github.com/Josh-Shultis", "https://www.linkedin.com/in/josh-shultis/"]}</script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="ShultisLabs home">
+      <img src="../../assets/img/mark-96.webp" width="34" height="34" alt="">
+      <span>SHULTIS<b>LABS</b><small>SECURITY RESEARCH</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Primary"><a href="../../work/" aria-current="page">Work</a><a href="../../methodology/">Methodology</a><a href="../../tools/">Tools</a><a href="../../about/">About</a><a href="../../contact/">Contact</a><a class="cta" href="../../contact/">Hire Josh</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero"><div class="wrap">
+  <div class="eyebrow"><a href="../../work/">Work</a> / Research lab</div>
+  <h1>Research lab</h1>
+  <p class="lede">I built this lab to analyse sensitive evidence on hardware I control and to keep a record of how each conclusion was reached.</p>
+  <p>The lab itself is private. The public parts are <a href="https://github.com/Josh-Shultis/security-rag-demo">security-rag-demo</a> and <a href="https://github.com/Josh-Shultis/evidence-ledger">evidence-ledger</a>.</p>
+</div></section>
+
+<section class="block" aria-labelledby="architecture"><div class="wrap">
+  <h2 id="architecture">How the lab fits together</h2>
+  <figure class="lab-figure">
+<svg class="lab-diagram lab-diagram-desktop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 544" role="img" aria-labelledby="lab-title-desktop lab-desc-desktop" font-family="ui-sans-serif,system-ui,sans-serif">
+<title id="lab-title-desktop">Research lab architecture</title>
+<desc id="lab-desc-desktop">Raw evidence is kept in read-only originals and analysed on a local workstation with two graphics cards. In the separate knowledge pipeline, Hermes ingests material into Bronze, agents propose notes in Silver, and a person approves or rejects notes before they can reach Gold. Review decisions go to an audit log. Separate research agents use written research workflows, and a person makes the final decision. Security retrieval runs locally.</desc>
+<defs><marker id="lab-arrow-desktop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#22f080"/></marker></defs>
+<rect x="1" y="1" width="1018" height="542" rx="14" fill="#070d14" stroke="#16302a"/>
+<text x="28" y="34" text-anchor="start" fill="#22f080" font-size="14" font-weight="700">LOCAL INFERENCE</text><g><rect x="28" y="50" width="270" height="68" rx="9" fill="#0a1219" stroke="#1f6b49" stroke-width="1.5"/><text x="163.0" y="78" text-anchor="middle" fill="#e8f1ec" font-size="17" font-weight="700">Raw evidence</text><text x="163.0" y="101" text-anchor="middle" fill="#b7c9bf" font-size="14">Frozen in read-only originals</text></g><path d="M298 84 H338" fill="none" stroke="#22f080" stroke-width="1.8" marker-end="url(#lab-arrow-desktop)"/><g><rect x="342" y="50" width="650" height="68" rx="9" fill="#0d211a" stroke="#22f080" stroke-width="1.5"/><text x="667.0" y="78" text-anchor="middle" fill="#e8f1ec" font-size="17" font-weight="700">Local X79 Linux workstation</text><text x="667.0" y="101" text-anchor="middle" fill="#b7c9bf" font-size="14">llama.cpp · AMD RX 580 + NVIDIA GTX 1070 Ti · Qwen3-Coder</text></g><text x="28" y="145" text-anchor="start" fill="#b7c9bf" font-size="14" font-weight="400">Sensitive evidence stays on the local machine. Raw captures never go to hosted models.</text><path d="M28 166H992" stroke="#16302a"/><text x="28" y="197" text-anchor="start" fill="#22f080" font-size="14" font-weight="700">ONE BRAIN KNOWLEDGE PIPELINE</text><g><rect x="28" y="213" width="204" height="68" rx="9" fill="#0a1219" stroke="#1f6b49" stroke-width="1.5"/><text x="130.0" y="241" text-anchor="middle" fill="#e8f1ec" font-size="17" font-weight="700">Bronze</text><text x="130.0" y="264" text-anchor="middle" fill="#b7c9bf" font-size="14">Hermes · raw ingest</text></g><g><rect x="278" y="213" width="204" height="68" rx="9" fill="#0a1219" stroke="#1f6b49" stroke-width="1.5"/><text x="380.0" y="241" text-anchor="middle" fill="#e8f1ec" font-size="17" font-weight="700">Silver</text><text x="380.0" y="264" text-anchor="middle" fill="#b7c9bf" font-size="14">Agent-proposed notes</text></g><g><rect x="528" y="213" width="204" height="68" rx="9" fill="#0d211a" stroke="#22f080" stroke-width="1.5"/><text x="630.0" y="241" text-anchor="middle" fill="#e8f1ec" font-size="17" font-weight="700">Human review</text><text x="630.0" y="264" text-anchor="middle" fill="#b7c9bf" font-size="14">Approve or reject</text></g><g><rect x="788" y="213" width="204" height="68" rx="9" fill="#0d211a" stroke="#22f080" stroke-width="1.5"/><text x="890.0" y="241" text-anchor="middle" fill="#e8f1ec" font-size="17" font-weight="700">Gold</text><text x="890.0" y="264" text-anchor="middle" fill="#b7c9bf" font-size="14">Approved · read-only</text></g><path d="M232 247 H274" fill="none" stroke="#22f080" stroke-width="1.8" marker-end="url(#lab-arrow-desktop)"/><path d="M482 247 H524" fill="none" stroke="#22f080" stroke-width="1.8" marker-end="url(#lab-arrow-desktop)"/><path d="M732 247 H784" fill="none" stroke="#22f080" stroke-width="1.8" marker-end="url(#lab-arrow-desktop)"/><path d="M630 281 V305" fill="none" stroke="#22f080" stroke-width="1.8"/><text x="630" y="326" text-anchor="middle" fill="#b7c9bf" font-size="14" font-weight="400">Every review decision → append-only audit log</text><path d="M28 346H992" stroke="#16302a"/><text x="28" y="377" text-anchor="start" fill="#22f080" font-size="14" font-weight="700">RETRIEVAL AND RESEARCH WORKFLOW</text><g><rect x="28" y="410" width="220" height="68" rx="9" fill="#0a1219" stroke="#1f6b49" stroke-width="1.5"/><text x="138.0" y="438" text-anchor="middle" fill="#e8f1ec" font-size="17" font-weight="700">Security RAG</text><text x="138.0" y="461" text-anchor="middle" fill="#b7c9bf" font-size="14">Local research-note search</text></g><g><rect x="278" y="410" width="220" height="68" rx="9" fill="#0a1219" stroke="#1f6b49" stroke-width="1.5"/><text x="388.0" y="438" text-anchor="middle" fill="#e8f1ec" font-size="17" font-weight="700">Research skills</text><text x="388.0" y="461" text-anchor="middle" fill="#b7c9bf" font-size="14">Evidence, review, reporting</text></g><g><rect x="528" y="410" width="204" height="68" rx="9" fill="#0a1219" stroke="#1f6b49" stroke-width="1.5"/><text x="630.0" y="438" text-anchor="middle" fill="#e8f1ec" font-size="17" font-weight="700">Separate agents</text><text x="630.0" y="461" text-anchor="middle" fill="#b7c9bf" font-size="14">Review and provenance</text></g><g><rect x="788" y="410" width="204" height="68" rx="9" fill="#0d211a" stroke="#22f080" stroke-width="1.5"/><text x="890.0" y="438" text-anchor="middle" fill="#e8f1ec" font-size="17" font-weight="700">Human reviewer</text><text x="890.0" y="461" text-anchor="middle" fill="#b7c9bf" font-size="14">Final decision</text></g><path d="M498 444 H524" fill="none" stroke="#22f080" stroke-width="1.8" marker-end="url(#lab-arrow-desktop)"/><path d="M732 444 H784" fill="none" stroke="#22f080" stroke-width="1.8" marker-end="url(#lab-arrow-desktop)"/><text x="28" y="516" text-anchor="start" fill="#b7c9bf" font-size="14" font-weight="400">The lab is private. Public parts: security-rag-demo and evidence-ledger.</text>
+</svg><svg class="lab-diagram lab-diagram-mobile" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 1152" role="img" aria-labelledby="lab-title-mobile lab-desc-mobile" font-family="ui-sans-serif,system-ui,sans-serif">
+<title id="lab-title-mobile">Research lab architecture</title>
+<desc id="lab-desc-mobile">Raw evidence is kept in read-only originals and analysed on a local workstation with two graphics cards. In the separate knowledge pipeline, Hermes ingests material into Bronze, agents propose notes in Silver, and a person approves or rejects notes before they can reach Gold. Review decisions go to an audit log. Separate research agents use written research workflows, and a person makes the final decision. Security retrieval runs locally.</desc>
+<defs><marker id="lab-arrow-mobile" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#22f080"/></marker></defs>
+<rect x="1" y="1" width="338" height="1150" rx="14" fill="#070d14" stroke="#16302a"/>
+<text x="20" y="30" text-anchor="start" fill="#22f080" font-size="14" font-weight="700">LOCAL INFERENCE</text><g><rect x="20" y="46" width="300" height="68" rx="9" fill="#0a1219" stroke="#1f6b49" stroke-width="1.5"/><text x="170.0" y="74" text-anchor="middle" fill="#e8f1ec" font-size="17" font-weight="700">Raw evidence</text><text x="170.0" y="97" text-anchor="middle" fill="#b7c9bf" font-size="14">Frozen in read-only originals</text></g><path d="M170 114 V138" fill="none" stroke="#22f080" stroke-width="1.8" marker-end="url(#lab-arrow-mobile)"/><g><rect x="20" y="142" width="300" height="68" rx="9" fill="#0d211a" stroke="#22f080" stroke-width="1.5"/><text x="170.0" y="170" text-anchor="middle" fill="#e8f1ec" font-size="17" font-weight="700">Local X79 Linux workstation</text><text x="170.0" y="193" text-anchor="middle" fill="#b7c9bf" font-size="14">RX 580 + GTX 1070 Ti</text></g><text x="170" y="236" text-anchor="middle" fill="#b7c9bf" font-size="14" font-weight="400">Raw captures stay local.</text><path d="M20 256H320" stroke="#16302a"/><text x="20" y="288" text-anchor="start" fill="#22f080" font-size="14" font-weight="700">ONE BRAIN KNOWLEDGE PIPELINE</text><g><rect x="20" y="304" width="300" height="68" rx="9" fill="#0a1219" stroke="#1f6b49" stroke-width="1.5"/><text x="170.0" y="332" text-anchor="middle" fill="#e8f1ec" font-size="17" font-weight="700">Bronze</text><text x="170.0" y="355" text-anchor="middle" fill="#b7c9bf" font-size="14">Hermes · raw ingest</text></g><path d="M170 372 V396" fill="none" stroke="#22f080" stroke-width="1.8" marker-end="url(#lab-arrow-mobile)"/><g><rect x="20" y="400" width="300" height="68" rx="9" fill="#0a1219" stroke="#1f6b49" stroke-width="1.5"/><text x="170.0" y="428" text-anchor="middle" fill="#e8f1ec" font-size="17" font-weight="700">Silver</text><text x="170.0" y="451" text-anchor="middle" fill="#b7c9bf" font-size="14">Agent-proposed notes</text></g><path d="M170 468 V492" fill="none" stroke="#22f080" stroke-width="1.8" marker-end="url(#lab-arrow-mobile)"/><g><rect x="20" y="496" width="300" height="68" rx="9" fill="#0d211a" stroke="#22f080" stroke-width="1.5"/><text x="170.0" y="524" text-anchor="middle" fill="#e8f1ec" font-size="17" font-weight="700">Human review</text><text x="170.0" y="547" text-anchor="middle" fill="#b7c9bf" font-size="14">Approve or reject</text></g><path d="M170 564 V588" fill="none" stroke="#22f080" stroke-width="1.8" marker-end="url(#lab-arrow-mobile)"/><g><rect x="20" y="592" width="300" height="68" rx="9" fill="#0d211a" stroke="#22f080" stroke-width="1.5"/><text x="170.0" y="620" text-anchor="middle" fill="#e8f1ec" font-size="17" font-weight="700">Gold</text><text x="170.0" y="643" text-anchor="middle" fill="#b7c9bf" font-size="14">Approved · read-only</text></g><text x="170" y="686" text-anchor="middle" fill="#b7c9bf" font-size="14" font-weight="400">Every decision → audit log</text><path d="M20 706H320" stroke="#16302a"/><text x="20" y="738" text-anchor="start" fill="#22f080" font-size="14" font-weight="700">RETRIEVAL AND RESEARCH WORKFLOW</text><g><rect x="20" y="754" width="300" height="68" rx="9" fill="#0a1219" stroke="#1f6b49" stroke-width="1.5"/><text x="170.0" y="782" text-anchor="middle" fill="#e8f1ec" font-size="17" font-weight="700">Security RAG</text><text x="170.0" y="805" text-anchor="middle" fill="#b7c9bf" font-size="14">Local research-note search</text></g><g><rect x="20" y="842" width="300" height="68" rx="9" fill="#0a1219" stroke="#1f6b49" stroke-width="1.5"/><text x="170.0" y="870" text-anchor="middle" fill="#e8f1ec" font-size="17" font-weight="700">Research skills</text><text x="170.0" y="893" text-anchor="middle" fill="#b7c9bf" font-size="14">Evidence, review, reporting</text></g><path d="M170 910 V934" fill="none" stroke="#22f080" stroke-width="1.8" marker-end="url(#lab-arrow-mobile)"/><g><rect x="20" y="938" width="300" height="68" rx="9" fill="#0a1219" stroke="#1f6b49" stroke-width="1.5"/><text x="170.0" y="966" text-anchor="middle" fill="#e8f1ec" font-size="17" font-weight="700">Separate agents</text><text x="170.0" y="989" text-anchor="middle" fill="#b7c9bf" font-size="14">Review and provenance</text></g><path d="M170 1006 V1030" fill="none" stroke="#22f080" stroke-width="1.8" marker-end="url(#lab-arrow-mobile)"/><g><rect x="20" y="1034" width="300" height="68" rx="9" fill="#0d211a" stroke="#22f080" stroke-width="1.5"/><text x="170.0" y="1062" text-anchor="middle" fill="#e8f1ec" font-size="17" font-weight="700">Human reviewer</text><text x="170.0" y="1085" text-anchor="middle" fill="#b7c9bf" font-size="14">Final decision</text></g><text x="170" y="1132" text-anchor="middle" fill="#b7c9bf" font-size="14" font-weight="400">The lab is private.</text>
+</svg>
+    <figcaption>Local inference, the reviewed knowledge pipeline, and the research workflow.</figcaption>
+  </figure>
+</div></section>
+
+<section class="block alt" aria-labelledby="local-inference"><div class="wrap split">
+  <div>
+    <span class="idx">LOCAL INFERENCE</span>
+    <h2 id="local-inference">Keeping sensitive evidence local</h2>
+    <p>I analyse sensitive evidence on my own machine. Raw captures never go to hosted models, and the original raw evidence stays frozen in read-only folders.</p>
+  </div>
+  <div class="prose">
+    <p>The workstation is an X79 Linux machine I built myself. It has two 8 GB GPUs, an AMD RX 580 and an NVIDIA GTX 1070 Ti. I run llama.cpp over Vulkan and split the model across both cards.</p>
+    <p>The main model is Qwen3-Coder-30B-A3B at Q4, with partial GPU offload and a 64k context. A separate model router runs on the CPU, and whisper and piper handle speech locally.</p>
+  </div>
+</div></section>
+
+<section class="block" aria-labelledby="one-brain"><div class="wrap">
+  <span class="idx">KNOWLEDGE PIPELINE</span>
+  <h2 id="one-brain">One Brain</h2>
+  <p class="lab-intro">One Brain is an Obsidian vault that I use as a wiki for language models. An agent, Hermes, feeds it through three tiers, and ingest runs on a 15-minute schedule.</p>
+  <ol class="grid g3 lab-tiers">
+    <li class="card"><div class="meta">BRONZE</div><h3>Raw ingest</h3><p>Incoming material enters the pipeline here.</p></li>
+    <li class="card"><div class="meta">SILVER</div><h3>Proposed notes</h3><p>Notes proposed by the agent wait here for review.</p></li>
+    <li class="card"><div class="meta">GOLD</div><h3>Approved notes</h3><p>The Gold folder is read-only to normal users.</p></li>
+  </ol>
+  <div class="callout lab-gate"><p>Nothing reaches Gold without a human approve-or-reject decision through a review script. Every decision is written to an append-only audit log.</p></div>
+</div></section>
+
+<section class="block alt" aria-labelledby="retrieval"><div class="wrap split">
+  <div>
+    <span class="idx">LOCAL RETRIEVAL</span>
+    <h2 id="retrieval">Security RAG</h2>
+  </div>
+  <div class="prose">
+    <p>I search my research notes with local retrieval. Embeddings come from nomic-embed-text, and the index is a Qdrant instance running on localhost. The public <a href="https://github.com/Josh-Shultis/security-rag-demo">security-rag-demo</a> repository is tested in CI on Windows and Ubuntu.</p>
+  </div>
+</div></section>
+
+<section class="block" aria-labelledby="skills"><div class="wrap">
+  <span class="idx">RESEARCH WORKFLOWS</span>
+  <h2 id="skills">Reusable research skills</h2>
+  <p class="lab-intro">I've written about 20 agent workflows that I reuse across investigations.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Collect and examine evidence</h3>
+      <ul class="prose">
+        <li>Evidence intake and provenance hashing</li>
+        <li>Burp and HAR forensics</li>
+        <li>Google Takeout forensics</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Check the claims</h3>
+      <ul class="prose">
+        <li>A claim ledger that labels every claim VERIFIED, CORROBORATED, INFERENCE, MISSING, CONTRADICTED, or NOT TESTED</li>
+        <li>A check before submission against known reasons vendors close reports</li>
+        <li>Independent skeptical review</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Prepare the report</h3>
+      <ul class="prose">
+        <li>Reproduction evidence packages</li>
+        <li>Concise report writing</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="block alt" aria-labelledby="agents"><div class="wrap split">
+  <div>
+    <span class="idx">MULTI-AGENT WORKFLOW</span>
+    <h2 id="agents">Separate roles, human decision</h2>
+  </div>
+  <div class="prose">
+    <p>I use separate agents for coordination, strict review, evidence recovery, and provenance. A human makes the final call.</p>
+  </div>
+</div></section>
+
+<section class="block" aria-labelledby="public-parts"><div class="wrap">
+  <span class="idx">PUBLIC PARTS</span>
+  <h2 id="public-parts">What you can inspect</h2>
+  <p class="lab-intro">The lab itself is private because it works with sensitive evidence. The public parts are these repositories:</p>
+  <div class="grid g2">
+    <article class="card link"><h3><a href="https://github.com/Josh-Shultis/security-rag-demo">security-rag-demo</a></h3><p>A synthetic security investigation with source-linked evidence and regression tests.</p></article>
+    <article class="card link"><h3><a href="https://github.com/Josh-Shultis/evidence-ledger">evidence-ledger</a></h3><p>Local evidence curation that preserves original files and flags ambiguous cases for manual review.</p></article>
+  </div>
+</div></section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <img class="foot-logo" src="../../assets/img/logo-full-800.webp" width="200" height="113" alt="ShultisLabs.com — Cyber Security Research" loading="lazy">
+        <p>Evidence-backed AI and application security research. Independent research by Josh Shultis, Edmonton, Alberta, Canada.</p>
+      </div>
+      <div><h4>Site</h4><ul><li><a href="../../work/">Work</a></li><li><a href="../../methodology/">Methodology</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></div>
+      <div><h4>Trust</h4><ul>
+        <li><a href="../../disclosure/">Disclosure policy</a></li>
+        <li><a href="../../.well-known/security.txt">security.txt</a></li>
+        <li><a href="../../methodology/#statuses">Evidence standard</a></li>
+      </ul></div>
+      <div><h4>Elsewhere</h4><ul>
+        <li><a href="mailto:research@shultislabs.com">research@shultislabs.com</a></li>
+        <li><a href="https://github.com/Josh-Shultis" rel="me">GitHub · Josh-Shultis</a></li>
+        <li><a href="https://www.linkedin.com/in/josh-shultis/" rel="me">LinkedIn · Josh Shultis</a></li>
+        <li><a href="https://ask.shultislabs.com/" rel="noopener">Ask ShultisLabs (live agent)</a></li>
+      </ul></div>
+    </div>
+    <div class="fine"><span>© 2026 Josh Shultis · ShultisLabs</span><span>Static site · no trackers · no cookies</span></div>
+  </div>
+</footer>
+<noscript><a class="ask-noscript" href="https://ask.shultislabs.com/" rel="noopener">Ask ShultisLabs ↗</a></noscript>
+<!-- Official Ask ShultisLabs embed: floating button + iframe of https://ask.shultislabs.com/?embed=1 -->
+<script src="https://ask.shultislabs.com/widget.js" defer></script>
+</body>
+</html>
