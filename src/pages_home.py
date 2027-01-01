@@ -74,13 +74,15 @@ HOME = """
       <article class="card feature link">
         <div class="meta">CASE STUDY 01 · OPEN SOURCE · 2026</div>
         <h3><a href="{r}work/mcp-filesystem-effective-roots/">MCP filesystem: making the effective allowlist visible</a></h3>
-        <p>An operator-visibility gap in the official MCP filesystem server, reported in issue #4912, fixed by maintainer Cliff Hall in PR #5390, and credited in v2.3.0.</p>
+        <p>An operator-visibility gap in the official MCP filesystem server, reported in issue #4912, fixed by maintainer <a href="https://github.com/cliffhall">@cliffhall (Cliff Hall)</a> in PR #5390, and credited in v2.3.0.</p>
+        <p><a href="https://github.com/modelcontextprotocol/servers/pull/5390">feat(filesystem): log the effective allowed directories and their source</a></p>
         <span class="badge b-ver">Logging report credited</span>
       </article>
       <article class="card link">
         <div class="meta">TOOL · PUBLIC · PYTHON</div>
         <h3><a href="{r}tools/#security-rag-demo">Security RAG demo</a></h3>
         <p>A complete synthetic investigation: vulnerable path, fixed control, source-linked evidence with SHA-256, artifact and chunk IDs.</p>
+        <p><a href="https://github.com/Josh-Shultis/security-rag-demo/blob/main/docs/RETRIEVAL-BENCHMARK.md">Retrieval benchmark:</a> hybrid ranked the correct source first on 5/5 answerable queries vs. 3/5 for exact search; on unanswerable queries, no-result rates were 1/2 vs. 2/2. This is retrieval-only testing on five fictional documents, not answer-generation accuracy.</p>
         <span class="badge b-syn">Synthetic data</span>
       </article>
       <article class="card link">
@@ -90,13 +92,19 @@ HOME = """
         <span class="badge b-syn">Synthetic data</span>
       </article>
       <article class="card link">
+        <div class="meta">MSRC · JULY 15, 2026</div>
+        <h3>Microsoft Security Response Center</h3>
+        <p>MSRC classified an independent report as a duplicate and offered Special Mentions recognition. Public listing of the recognition has not been verified.</p>
+        <span class="badge b-cor">Acknowledgment · listing unverified</span>
+      </article>
+      <article class="card link">
         <div class="meta">CASE STUDY 02 · METHOD DEMONSTRATION</div>
         <h3><a href="{r}work/agent-authorization/">Reconstructing an agentic AI authorization claim</a></h3>
         <p>The agent says the review completed and a nearby operation reports success. An interactive 8-stage ledger shows why that doesn't establish an unauthorized action.</p>
         <span class="badge b-syn">Synthetic data</span>
       </article>
       <article class="card link">
-        <div class="meta">DEPLOYED PROJECT · TYPESCRIPT · CLOUDFLARE</div>
+        <div class="meta">DEPLOYED PROJECT · TYPESCRIPT / NODE.JS TOOLING · CLOUDFLARE</div>
         <h3><a href="https://ask.shultislabs.com/">Ask ShultisLabs research agent</a></h3>
         <p>A live, citation-grounded assistant over a controlled public corpus, with deterministic retrieval, layered prompt-injection protections, a restricted write path and web-security controls.</p>
         <span class="badge b-syn">Public corpus</span>
