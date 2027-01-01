@@ -6,7 +6,7 @@ METHOD = """
 </div></section>
 
 <section class="block" id="statuses"><div class="wrap">
-  <div class="sec-head"><div><span class="idx">01 / CLAIM STATUSES</span><h2>Five labels, applied to every material claim</h2></div><p>The label travels with the claim from notes to final report. Nothing is upgraded without new evidence.</p></div>
+  <div class="sec-head"><div><span class="idx">01 / CLAIM STATUSES</span><h2>Six labels, applied to every material claim</h2></div><p>The label travels with the claim from notes to final report. Nothing is upgraded without new evidence.</p></div>
   <div class="grid g3">
     <div class="card"><span class="badge b-ver">Verified</span><h3>Directly supported</h3><p>Proven by preserved, hashed evidence within the stated scope: a native object, a trace, a log line.</p></div>
     <div class="card"><span class="badge b-cor">Corroborated</span><h3>Independent agreement</h3><p>Two or more independent sources agree, for example a client trace and the product's own activity record.</p></div>
@@ -27,7 +27,7 @@ METHOD = """
 </div></section>
 
 <section class="block alt"><div class="wrap">
-  <div class="sec-head"><div><span class="idx">02 / TRIAGE HARDENING</span><h2>Five rules every report has to pass</h2></div><p>Learned the hard way, from reports that were closed as intended behavior, infeasible or duplicate.</p></div>
+  <div class="sec-head"><div><span class="idx">02 / TRIAGE HARDENING</span><h2>Six rules every report has to pass</h2></div><p>Learned the hard way, from reports that were closed as intended behavior, infeasible or duplicate.</p></div>
   <div class="steps">
     <div class="step"><h4>Separate staging from execution</h4><p>Show the setup and the triggering action as distinct, timestamped steps, so a reviewer can see exactly what the victim did and didn't do.</p></div>
     <div class="step"><h4>Time-anchored access</h4><p>Every read and write is tied to a clock, a fresh identifier and a recorded pre-state.</p></div>
@@ -167,6 +167,10 @@ ABOUT = """
         <li>Public, CI-tested tools: <a href="https://github.com/Josh-Shultis/security-rag-demo">security-rag-demo</a>, <a href="https://github.com/Josh-Shultis/evidence-ledger">evidence-ledger</a>.</li>
         <li>Coordinated disclosure with major AI vendors; details are published only after each report is closed.</li>
       </ul>
+    </div>
+    <div class="card">
+      <h3>Education</h3>
+      <p>NAIT — Civil Survey Coursework.</p>
     </div>
     <div class="card">
       <h3>Toolkit</h3>
