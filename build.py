@@ -11,10 +11,12 @@ from layout import page, SITE, EMAIL
 from pages_home import HOME
 from pages_work import WORK, CASE_MCP, CASE_AUTH, NOTE_RENDER, NOTE_TWO
 from pages_rest import METHOD, TOOLS, ABOUT, CONTACT, DISCLOSURE, NOT_FOUND
+from pages_resume import RESUME
 
 PAGES = [
     ("", "Josh Shultis — AI & Application Security Research · ShultisLabs",
      "Independent AI/LLM and application-security researcher in Edmonton, Canada. I prove what AI agents actually did, with traces, native state and matched controls.", HOME, "1.0"),
+    ("resume/", "Résumés", "Separate AI and application security and land surveying résumé profiles.", RESUME, "0.7"),
     ("work/", "Work", "Case studies, runnable synthetic investigations, method notes and a public disclosure ledger from Josh Shultis.", WORK, "0.9"),
     ("work/mcp-filesystem-effective-roots/", "Case study: MCP filesystem effective allowlist",
      "How an operator-visibility gap in the official MCP filesystem server went from issue #4912 to PR #5390 to a credit in the v2.3.0 release notes.", CASE_MCP, "0.9"),
