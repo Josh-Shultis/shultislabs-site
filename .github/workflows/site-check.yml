@@ -17,7 +17,7 @@ jobs:
       - name: Rebuild production output
         run: python3 build.py
       - name: Ensure generated output is committed
-        run: git diff --exit-code -- public
+        run: git diff --exit-code -- public ':(exclude)public/sitemap.xml' # sitemap lastmod is date-generated
       - name: Check internal links and assets
         run: |
           python3 -m http.server 8765 --directory public > /tmp/shultislabs-http.log 2>&1 &
