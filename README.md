@@ -27,17 +27,18 @@ All internal links are relative, so the same pages work at `/` (Cloudflare Pages
 ## Deploy
 
 * **Preview:** the `gh-pages` branch holds the `noindex` preview build (`python3 build.py --preview --base /shultislabs-site/ --out _site`). To automate it, move `deploy/github-pages-workflow.yml` to `.github/workflows/` (needs a token with `workflow` scope) and switch Pages to "GitHub Actions".
-* **Workers Static Assets (Step 1 preview):** `wrangler.jsonc` serves `public/` directly (no Worker script),
-  `not_found_handling: "404-page"`, Worker name `shultislabs-site`, no routes or custom domains.
+* **Production — Cloudflare Workers Static Assets:** `wrangler.jsonc` serves `public/` directly (no Worker script).
+  The `shultislabs-site` Worker is already bound to the production custom domain `shultislabs.com` in Cloudflare.
+  Keep that Worker as the production host; do not point the apex domain at the retired Pages recovery project or GitHub Pages.
+  The `www` -> apex and legacy-path redirects are defined in `public/_redirects`; security headers and preview-only
+  `X-Robots-Tag: noindex, nofollow` rules are in `public/_headers`.
 
   ```sh
   python3 build.py
   npx wrangler deploy --dry-run          # validate
   npx wrangler dev --local              # local preview with _headers/_redirects applied
-  npx wrangler deploy                   # -> https://shultislabs-site.<account>.workers.dev (only when approved)
+  npx wrangler deploy                   # deploys the existing shultislabs-site Worker; production domain remains attached
   ```
-
-  `_headers` adds `X-Robots-Tag: noindex, nofollow` on `*.workers.dev` and `*.pages.dev` hosts only.
 * **Production (Cloudflare Pages, alternative):** build command `python3 build.py`, output directory `public`.
   `_headers` and `_redirects` work on both Pages and Workers Static Assets.
 
