@@ -137,6 +137,7 @@ python3 -m venv .venv
     <div class="card"><h3>Local research team</h3><p>Four role-separated passes (analyst, challenger, synthesizer, verifier) on a local inference backend, with checked outputs and bounded corrective retries.</p></div>
     <div class="card"><h3>Burp / HAR evidence minimizer</h3><p>Separates page-load reads from real writes and strips noise so a reviewer sees only the requests that matter.</p></div>
   </div>
+  <p class="lab-tools-pointer"><br>For more on the local hardware and how these pieces fit together, see my <a href="{r}work/research-lab/">Research lab</a>.</p>
 </div></section>
 """
 
@@ -154,6 +155,7 @@ ABOUT = """
     <p>My core question: when an AI system reads untrusted material, where does that content start influencing decisions made with a user's authority? Answering it honestly means separating what was retrieved, what was planned, what was executed and what persisted, and saying clearly what the evidence doesn't show.</p>
     <h2>How I use AI</h2>
     <p>AI helps with bounded analysis, code and independent challenge. It doesn't approve findings. Original evidence and human review decide what can be claimed.</p>
+    <p>My <a href="{r}work/research-lab/">Research lab</a> page describes the local machine, knowledge pipeline and agent workflows behind that work.</p>
     <h2>Research areas</h2>
     <ul class="tag-list">
       <li>Indirect prompt injection</li><li>AI agent &amp; tool abuse</li><li>Authorization flaws</li><li>Confused deputy</li><li>Cross-account impact</li><li>Data exfiltration paths</li><li>Unintended persistent mutations</li><li>Entitlement enforcement</li><li>Evidence preservation</li><li>Responsible disclosure</li>

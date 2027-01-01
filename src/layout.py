@@ -62,7 +62,7 @@ def page(path, title, desc, body, preview=False, jsonld=True, root=None):
 <link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
 <link rel="manifest" href="{r}site.webmanifest">
 <link rel="preload" href="{r}assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{r}assets/css/site.css">
+<link rel="stylesheet" href="{r}assets/css/site.css">{(chr(10) + '<link rel="stylesheet" href="' + r + 'assets/css/research-lab.css">') if path == "work/research-lab/" else ""}
 {ld}
 <script src="{r}assets/js/site.js" defer></script>
 </head>

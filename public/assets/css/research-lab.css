@@ -1,0 +1,12 @@
+.lab-figure{margin:24px 0 0}
+.lab-diagram{display:block;width:100%;height:auto}
+.lab-diagram-mobile{display:none;max-width:440px;margin:0 auto}
+.lab-figure figcaption{margin-top:12px;color:var(--muted);font-size:.9rem}
+.lab-intro{max-width:780px;color:var(--muted);margin-bottom:24px}
+.lab-tiers{list-style:none;padding:0;margin:0}
+.lab-gate{margin-bottom:0}
+.lab-gate p{margin:0}
+@media(max-width:720px){
+  .lab-diagram-desktop{display:none}
+  .lab-diagram-mobile{display:block}
+}
