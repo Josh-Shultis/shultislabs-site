@@ -3,7 +3,7 @@
 // Production custom domain shultislabs.com is already attached to this Worker
 // in Cloudflare. Keep that binding when deploying; do not migrate to Pages
 // or assume a deploy only updates the workers.dev preview hostname.
-// The www -> apex redirect and legacy-path redirects are defined in public/_redirects.
+// Legacy-path redirects are defined in public/_redirects; www -> apex is handled by Cloudflare.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "shultislabs-site",
