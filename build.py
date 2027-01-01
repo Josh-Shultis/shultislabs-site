@@ -44,17 +44,17 @@ def main():
         shutil.copytree(os.path.join(here, "public"), out)
     for path, title, desc, body, _ in PAGES:
         d = os.path.join(out, path); os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, "index.html"), "w").write(page(path, title, desc, body, preview=a.preview))
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(path, title, desc, body, preview=a.preview))
     nf = NOT_FOUND.replace('href="/', f'href="{a.base}')
-    open(os.path.join(out, "404.html"), "w").write(page("404.html", "Page not found", "This page isn't on the ShultisLabs site.", nf, preview=True, jsonld=False, root=a.base))
+    open(os.path.join(out, "404.html"), "w", encoding="utf-8").write(page("404.html", "Page not found", "This page isn't on the ShultisLabs site.", nf, preview=True, jsonld=False, root=a.base))
     today = datetime.date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, *_, pr in PAGES:
         sm.append(f"  <url><loc>{SITE}/{path}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>")
     sm.append("</urlset>")
-    open(os.path.join(out, "sitemap.xml"), "w").write("\n".join(sm) + "\n")
+    open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm) + "\n")
     if a.preview:
-        open(os.path.join(out, "robots.txt"), "w").write("# Preview build - not for indexing\nUser-agent: *\nDisallow: /\n")
+        open(os.path.join(out, "robots.txt"), "w", encoding="utf-8").write("# Preview build - not for indexing\nUser-agent: *\nDisallow: /\n")
     print(f"built {len(PAGES)} pages + 404 into {out} (preview={a.preview})")
 
 if __name__ == "__main__":

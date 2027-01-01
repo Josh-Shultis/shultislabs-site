@@ -1,7 +1,8 @@
-// ShultisLabs portfolio — Workers Static Assets (Step 1 preview).
-// No Worker script: Cloudflare serves ./public directly.
-// No routes / custom domains here on purpose: a deploy only creates
-// https://shultislabs-site.<account>.workers.dev and never touches shultislabs.com DNS.
+// ShultisLabs production portfolio — Cloudflare Workers Static Assets.
+// No Worker application script: Cloudflare serves ./public directly.
+// The shultislabs.com custom domain is attached to this Worker in Cloudflare
+// Dashboard. Keep that binding and DNS unchanged during ordinary content deploys;
+// workers.dev / preview URLs are separate, noindex preview surfaces.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "shultislabs-site",
