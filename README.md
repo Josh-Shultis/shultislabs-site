@@ -30,7 +30,7 @@ All internal links are relative, so the same pages work at `/` (Cloudflare Pages
 * **Production — Cloudflare Workers Static Assets:** `wrangler.jsonc` serves `public/` directly (no Worker script).
   The `shultislabs-site` Worker is already bound to the production custom domain `shultislabs.com` in Cloudflare.
   Keep that Worker as the production host; do not point the apex domain at the retired Pages recovery project or GitHub Pages.
-  The `www` -> apex and legacy-path redirects are defined in `public/_redirects`; security headers and preview-only
+  The `www` -> apex redirect is handled by Cloudflare; legacy-path redirects are defined in `public/_redirects`. Security headers and preview-only
   `X-Robots-Tag: noindex, nofollow` rules are in `public/_headers`.
 
   ```sh
