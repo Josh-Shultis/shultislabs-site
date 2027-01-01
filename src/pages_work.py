@@ -10,7 +10,7 @@ WORK = """
   <article class="card feature">
     <div class="meta">CASE STUDY 01 · MODELCONTEXTPROTOCOL/SERVERS · SEP–NOV 2026</div>
     <h2><a href="{r}work/mcp-filesystem-effective-roots/">MCP filesystem: making the effective allowlist visible</a></h2>
-    <p>When client-provided MCP Roots changed the filesystem server's allowlist, operators saw a count, not the active directories or where they came from. I documented the gap, retested access control on Windows and Ubuntu (it failed closed), and the maintainer shipped a fix in PR #5390. The v2.3.0 release notes credit @Josh-Shultis for issue #4912.</p>
+    <p>When client-provided MCP Roots changed the filesystem server's allowlist, operators saw a count, not the active directories or where they came from. I documented the gap, retested access control on Windows and Ubuntu (it failed closed), and maintainer Cliff Hall authored and shipped the fix in PR #5390. The v2.3.0 release notes credit @Josh-Shultis for issue #4912.</p>
     <p><span class="badge b-ver">Fixed</span> <span class="badge b-ver">Credited</span> <span class="badge b-mis">Not a bypass</span></p>
     <a class="more" href="{r}work/mcp-filesystem-effective-roots/">Read the case study →</a>
   </article>
@@ -82,7 +82,7 @@ CASE_MCP = """
         <dt>Question</dt><dd>After client-provided MCP Roots change the filesystem server's allowlist, can an operator tell which directories are actually allowed, and why?</dd>
         <dt>Result</dt><dd>No. The server logged a count of valid roots, not the effective list or its source. Access control itself <strong>worked correctly</strong> and failed closed.</dd>
         <dt>Status</dt><dd><span class="badge b-ver">Fixed</span> <span class="badge b-ver">Credited in v2.3.0</span></dd>
-        <dt>My role</dt><dd>Reporter: found and documented the gap, ran access-control tests, retested on the newer package. The fix was authored by the project maintainer.</dd>
+        <dt>My role</dt><dd>Reporter: found and documented the logging gap, ran access-control tests, and retested on the newer package. Maintainer Cliff Hall authored the fix in PR #5390.</dd>
         <dt>Report → fix</dt><dd>30 days to merge (2026-09-29 → 2026-10-29 UTC); released 2026-11-04 UTC.</dd>
       </dl>
     </div>

@@ -18,7 +18,7 @@ PERSON = {
     "worksFor": {"@type": "Organization", "name": "ShultisLabs", "url": SITE + "/"},
     "address": {"@type": "PostalAddress", "addressLocality": "Edmonton", "addressRegion": "AB", "addressCountry": "CA"},
     "knowsAbout": ["AI security", "LLM security", "Indirect prompt injection", "Agent tool authorization",
-                   "Application security", "HTTP/API analysis", "Security evidence preservation", "Land surveying"],
+                   "Application security", "HTTP/API analysis", "Security evidence preservation"],
     "sameAs": [GITHUB, LINKEDIN],
 }
 

@@ -6,3 +6,4 @@ src-assets/original.jpg
 # Wrangler
 .wrangler/
 node_modules/
+dns-backup-*.json
